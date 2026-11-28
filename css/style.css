@@ -39,27 +39,32 @@ body{
   margin:0;
   background:var(--cream);
   color:var(--maroon-text);
-  font-family:'Mukta',sans-serif;
+  font-family:'Noto Sans Devanagari',sans-serif;
   font-size:16.5px;
-  line-height:1.75;
+  line-height:1.78;
   overflow-x:hidden;
 }
 h1,h2,h3,h4,.font-display{
-  font-family:'Tiro Devanagari Marathi',serif;
+  font-family:'Noto Serif Devanagari','Tiro Devanagari Marathi',serif;
   color:var(--maroon);
   margin:0 0 .5rem;
-  font-weight:400;
+  font-weight:700;
+  letter-spacing:0;
 }
 .hero-title{
-  font-family:'Tiro Devanagari Marathi',serif;
-  font-style:italic;
+  font-family:'Noto Serif Devanagari','Tiro Devanagari Marathi',serif;
+  font-style:normal;
+  font-weight:700;
 }
+.hero{padding:40px 0 90px;}
+section[id],#seva-payment-box,#pavti-result{scroll-margin-top:90px;}
 a{text-decoration:none;color:inherit;}
 img{max-width:100%;display:block;}
 .container-wide{max-width:1180px;margin:0 auto;padding:0 24px;}
 .eyebrow{
-  font-family:'Tiro Devanagari Marathi',serif;
-  letter-spacing:.12em;
+  font-family:'Noto Serif Devanagari','Tiro Devanagari Marathi',serif;
+  font-weight:600;
+  letter-spacing:.08em;
   color:var(--saffron-deep);
   font-size:.95rem;
   display:inline-flex;
@@ -98,12 +103,13 @@ img{max-width:100%;display:block;}
   font-size:22px;color:var(--gold-light);background:var(--maroon-3);
   flex-shrink:0;
 }
-.brand-text{line-height:1.2;}
-.brand-text .name{font-family:'Tiro Devanagari Marathi',serif;font-size:1.18rem;color:var(--gold-light);}
-.brand-text .place{font-size:.78rem;color:#e7d3af;opacity:.85;}
-.nav-links{display:flex;gap:22px;flex-wrap:wrap;}
+.brand-text{line-height:1.25;}
+.brand-text .name{font-family:'Noto Serif Devanagari','Tiro Devanagari Marathi',serif;font-weight:700;font-size:1.22rem;color:var(--gold-light);letter-spacing:.01em;}
+.brand-text .place{font-family:'Noto Sans Devanagari',sans-serif;font-size:.82rem;font-weight:500;color:#e7d3af;opacity:.92;}
+.nav-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
 .nav-links a{
-  color:#f3e3c4;font-size:.94rem;padding:6px 2px;position:relative;
+  font-family:'Noto Sans Devanagari',sans-serif;font-weight:600;
+  color:#f3e3c4;font-size:.96rem;padding:6px 2px;position:relative;
   transition:color .2s;
 }
 .nav-links a:hover{color:var(--gold-light);}
@@ -122,16 +128,38 @@ img{max-width:100%;display:block;}
 
 /* ---------- Hero ---------- */
 .hero{
-  position:relative;min-height:92vh;display:flex;align-items:center;
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  min-height:82vh;
+  max-height:94vh;
+  display:flex;align-items:center;
   color:#fff;overflow:hidden;
+  padding:40px 0 90px;
 }
-.hero-bg{
-  position:absolute;inset:0;
-  background-image:linear-gradient(180deg,rgba(20,9,5,.5) 0%,rgba(20,9,5,.68) 55%,rgba(20,9,5,.94) 100%),url("../images/temple-hero.jpg");
-  background-size:cover;background-position:center 28%;background-repeat:no-repeat;
-  animation:kenburns 28s ease-in-out infinite alternate;
+.hero-slideshow{
+  position:absolute;inset:0;z-index:0;
+  background:#1b0b05;
 }
-@keyframes kenburns{from{transform:scale(1);}to{transform:scale(1.05);}}
+.hero-slide{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 38%;
+  opacity:0;
+  transform:scale(1);
+  transition:opacity 1.4s ease-in-out, transform 6.5s ease-out;
+  image-rendering:-webkit-optimize-contrast;
+}
+.hero-slide.active{
+  opacity:1;
+  transform:scale(1.02);
+}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(20,9,5,.28) 0%,rgba(20,9,5,.48) 55%,rgba(20,9,5,.84) 100%);
+}
+@media (max-width:760px){
+  .hero{aspect-ratio:auto;min-height:86vh;max-height:none;}
+}
 .hero-content{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px;width:100%;}
 .hero-eyebrow{
   color:var(--gold-light);letter-spacing:.2em;font-size:.85rem;
@@ -175,6 +203,9 @@ section{padding:86px 0;}
 .bg-maroon{background:linear-gradient(160deg,var(--maroon) 0%,var(--maroon-2) 100%);color:#f2e6cd;}
 .bg-maroon h2,.bg-maroon h3,.bg-maroon h4{color:var(--gold-light);}
 .bg-maroon .section-head p{color:#d9c39a;}
+.bg-maroon .loc-card,.bg-maroon .light-card{color:var(--maroon-text);}
+.bg-maroon .loc-card h3,.bg-maroon .loc-card h4,.bg-maroon .light-card h3,.bg-maroon .light-card h4{color:var(--maroon);}
+.bg-maroon .loc-card p,.bg-maroon .light-card p{color:#4a3121;}
 .bg-ivory{background:var(--ivory);}
 
 /* reveal on scroll */
@@ -202,14 +233,30 @@ section{padding:86px 0;}
 .about-list li::before{content:"❁";color:var(--saffron);flex-shrink:0;margin-top:2px;}
 
 /* ---------- Gallery ---------- */
+.gallery-tabs{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px;
+}
+.gallery-tab{
+  border:1.5px solid rgba(233,199,102,.5);
+  background:rgba(255,255,255,.06);
+  color:var(--gold-light);
+  padding:8px 18px;border-radius:26px;font-size:.92rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.gallery-tab.active,.gallery-tab:hover{
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  color:var(--maroon-text);border-color:var(--gold-light);
+}
 .gallery-grid{
-  columns:3 260px;column-gap:18px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;
 }
 .gallery-item{
-  break-inside:avoid;margin-bottom:18px;border-radius:12px;overflow:hidden;
-  position:relative;cursor:zoom-in;box-shadow:0 12px 26px -14px rgba(43,20,12,.4);
+  border-radius:12px;overflow:hidden;border:1px solid rgba(233,199,102,.35);
+  background:linear-gradient(145deg,#210e07,#35180b);
+  position:relative;cursor:zoom-in;box-shadow:0 12px 26px -14px rgba(0,0,0,.5);
 }
-.gallery-item img{transition:transform .5s ease;width:100%;}
+.gallery-item.is-hidden{display:none;}
+.gallery-item img{transition:transform .5s ease;width:100%;height:280px;object-fit:contain;}
 .gallery-item:hover img{transform:scale(1.06);}
 .gallery-item .cap{
   position:absolute;left:0;right:0;bottom:0;padding:14px 16px 12px;
@@ -313,12 +360,13 @@ table.pooja-table{width:100%;border-collapse:collapse;}
 }
 .news-item:last-child{border-bottom:none;}
 .news-date{
-  flex-shrink:0;width:74px;text-align:center;background:var(--maroon);color:var(--gold-light);
-  border-radius:10px;padding:10px 6px;font-family:'Tiro Devanagari Marathi',serif;
+  flex-shrink:0;min-width:98px;text-align:center;background:var(--maroon);color:var(--gold-light);
+  border-radius:10px;padding:10px 12px;font-family:'Noto Serif Devanagari',serif;font-weight:700;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
 }
-.news-date .d{font-size:1.3rem;line-height:1;}
-.news-date .m{font-size:.72rem;letter-spacing:.06em;}
-.news-body h4{font-size:1.02rem;margin-bottom:4px;}
+.news-date .d{font-size:1.08rem;line-height:1.25;white-space:nowrap;}
+.news-date .m{font-size:.76rem;font-family:'Noto Sans Devanagari',sans-serif;font-weight:500;letter-spacing:.03em;opacity:.92;}
+.news-body h4{color:var(--maroon) !important;font-size:1.12rem;margin-bottom:4px;}
 .news-body p{margin:0;color:#5b3e2e;font-size:.92rem;}
 .news-tag{font-size:.72rem;color:var(--saffron-deep);text-transform:uppercase;letter-spacing:.06em;}
 
@@ -338,19 +386,24 @@ table.pooja-table{width:100%;border-collapse:collapse;}
 /* ---------- Social ---------- */
 .social-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
 .social-pill{
-  display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);
-  border:1px solid rgba(233,199,102,.35);padding:12px 20px;border-radius:30px;color:#f2e6cd;font-size:.92rem;
+  display:inline-flex;align-items:center;gap:10px;background:#fff;
+  border:1.5px solid var(--gold);padding:12px 22px;border-radius:30px;
+  color:var(--maroon);font-size:.94rem;font-weight:600;
+  box-shadow:0 8px 20px -14px rgba(43,20,12,.35);
+  transition:transform .2s,background .2s,color .2s,border-color .2s;
+  cursor:pointer;
 }
-.social-pill.disabled{opacity:.55;}
-.social-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);}
+.social-pill:hover{background:var(--maroon);color:var(--gold-light);border-color:var(--maroon);transform:translateY(-2px);}
+.social-pill.disabled{opacity:.75;}
+.social-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--saffron);}
 
 /* ---------- Footer ---------- */
 footer{background:var(--maroon-text);color:#e7d3af;padding:60px 0 24px;}
 .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;}
 .footer-brand{display:flex;gap:12px;align-items:center;margin-bottom:14px;}
 .footer-brand .om{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-size:22px;}
-.footer-brand .name{font-family:'Tiro Devanagari Marathi',serif;font-size:1.15rem;color:var(--gold-light);}
-footer h5{color:var(--gold-light);font-family:'Tiro Devanagari Marathi',serif;font-size:1.02rem;margin-bottom:16px;font-weight:400;}
+.footer-brand .name{font-family:'Noto Serif Devanagari','Tiro Devanagari Marathi',serif;font-weight:700;font-size:1.18rem;color:var(--gold-light);}
+footer h5{color:var(--gold-light);font-family:'Noto Serif Devanagari','Tiro Devanagari Marathi',serif;font-size:1.04rem;margin-bottom:16px;font-weight:600;}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;}
 footer a{color:#e7d3af;font-size:.92rem;opacity:.9;}
 footer a:hover{color:var(--gold-light);}
@@ -385,4 +438,419 @@ footer a:hover{color:var(--gold-light);}
   .nav-toggle{display:block;}
   section{padding:60px 0;}
   .gallery-grid{columns:1 100%;}
+}
+
+/* ---------- Online Seva Scanner & Digital Pavti ---------- */
+.seva-portal{
+  margin-top:46px;
+  background:#fff;
+  border:2px solid rgba(201,162,39,.45);
+  border-radius:18px;
+  padding:32px;
+  box-shadow:var(--shadow);
+}
+.seva-portal-grid{
+  display:grid;
+  grid-template-columns:1.15fr .95fr;
+  gap:32px;
+  align-items:start;
+}
+.seva-form h3,.seva-scanner h3{
+  font-size:1.3rem;
+  color:var(--maroon);
+  margin-bottom:14px;
+  border-bottom:1px solid rgba(201,162,39,.35);
+  padding-bottom:8px;
+}
+.form-group{margin-bottom:16px;}
+.form-group label,.utr-box label{
+  display:block;
+  font-weight:600;
+  font-size:.93rem;
+  color:var(--maroon);
+  margin-bottom:6px;
+}
+.form-group input,.form-group select,.utr-box input{
+  width:100%;
+  padding:10px 14px;
+  border:1.5px solid rgba(64,32,15,.22);
+  border-radius:10px;
+  background:var(--ivory);
+  color:var(--maroon-text);
+  font-family:'Mukta',sans-serif;
+  font-size:.98rem;
+  transition:border-color .2s;
+}
+.form-group input:focus,.form-group select:focus,.utr-box input:focus{
+  outline:none;
+  border-color:var(--saffron);
+}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.amount-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.amt-chip{
+  border:1.5px solid var(--gold);
+  background:var(--cream);
+  color:var(--maroon);
+  padding:5px 14px;
+  border-radius:20px;
+  font-weight:600;
+  font-size:.88rem;
+  cursor:pointer;
+  transition:all .2s;
+}
+.amt-chip.active,.amt-chip:hover{
+  background:var(--saffron);
+  border-color:var(--saffron);
+  color:#fff;
+}
+.scanner-sub{font-size:.9rem;color:#5b3e2e;margin-bottom:14px;}
+.qr-card{
+  background:var(--cream);
+  border:1.5px dashed var(--gold);
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  margin-bottom:18px;
+}
+.qr-amount-badge{
+  display:inline-block;
+  background:var(--maroon);
+  color:var(--gold-light);
+  padding:4px 16px;
+  border-radius:20px;
+  font-size:.95rem;
+  margin-bottom:14px;
+}
+.qr-box{
+  width:210px;
+  height:210px;
+  margin:0 auto 14px;
+  padding:10px;
+  background:#fff;
+  border-radius:12px;
+  border:1px solid rgba(201,162,39,.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.qr-box img,.qr-box canvas{margin:0 auto;}
+.upi-id-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:.92rem;
+  margin-bottom:12px;
+}
+.copy-btn{
+  border:1px solid var(--maroon);
+  background:#fff;
+  color:var(--maroon);
+  padding:3px 10px;
+  border-radius:6px;
+  font-size:.82rem;
+  cursor:pointer;
+}
+.copy-btn:hover{background:var(--maroon);color:#fff;}
+.upi-pay-btn{display:inline-block;font-size:.9rem;padding:8px 18px;}
+.seva-error{color:#b91c1c;font-size:.88rem;font-weight:600;margin:8px 0;min-height:20px;}
+.w-100{width:100%;}
+
+/* ---------- Printable Digital Pavti ---------- */
+.pavti-wrapper{margin-top:36px;padding-top:28px;border-top:2px dashed var(--gold);}
+.pavti-card{
+  max-width:740px;
+  margin:0 auto;
+  background:var(--ivory);
+  border:3px double var(--maroon);
+  outline:2px solid var(--gold);
+  outline-offset:-8px;
+  border-radius:12px;
+  padding:28px 30px;
+  color:var(--maroon-text);
+}
+.pavti-header{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:14px;
+  margin-bottom:16px;
+}
+.pavti-om{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--maroon);color:var(--gold-light);
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;flex-shrink:0;
+}
+.pavti-mantra{font-size:.88rem;color:var(--saffron-deep);font-weight:600;}
+.pavti-header h4{font-size:1.4rem;margin:2px 0;color:var(--maroon);}
+.pavti-header p{margin:0 0 6px;font-size:.86rem;color:#5b3e2e;}
+.pavti-badge{
+  display:inline-block;
+  background:var(--maroon);
+  color:var(--gold-light);
+  font-size:.8rem;
+  padding:2px 12px;
+  border-radius:14px;
+}
+.pavti-meta{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:.9rem;
+  margin-bottom:14px;
+}
+.pavti-table{width:100%;border-collapse:collapse;font-size:.95rem;margin-bottom:18px;}
+.pavti-table th,.pavti-table td{
+  padding:9px 12px;
+  border:1px solid rgba(201,162,39,.45);
+  text-align:left;
+}
+.pavti-table th{width:38%;background:rgba(201,162,39,.12);color:var(--maroon);}
+.pavti-total-row td{font-size:1.12rem;font-weight:700;color:var(--saffron-deep);}
+.pavti-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:12px;
+  padding-top:10px;
+  border-top:1px solid rgba(201,162,39,.4);
+}
+.pavti-bless{margin:0;font-weight:600;color:var(--maroon);font-size:.92rem;}
+.pavti-seal{
+  text-align:center;
+  border:1.5px solid var(--maroon);
+  border-radius:8px;
+  padding:6px 14px;
+  background:#fff;
+}
+.pavti-seal span{display:block;font-weight:700;font-size:.86rem;color:var(--maroon);}
+.pavti-seal small{font-size:.75rem;color:#5b3e2e;}
+.pavti-actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:20px;
+}
+.btn-outline-dark{
+  border:1.5px solid var(--maroon);
+  color:var(--maroon);
+  background:#fff;
+  padding:10px 18px;
+  border-radius:24px;
+  font-weight:600;
+  cursor:pointer;
+}
+.btn-outline-dark:hover{background:var(--maroon);color:#fff;}
+
+@media (max-width:920px){
+  .seva-portal-grid,.form-row-2{grid-template-columns:1fr;}
+  .seva-portal{padding:20px;}
+}
+
+/* ---------- Shloka Top Bar ---------- */
+.shloka-bar{
+  background:linear-gradient(90deg,#1d0b05,var(--maroon-3),#1d0b05);
+  color:var(--gold-light);
+  border-bottom:1px solid rgba(201,162,39,.4);
+  overflow:hidden;
+  white-space:nowrap;
+  font-family:'Noto Serif Devanagari',sans-serif;
+  font-weight:600;
+  font-size:.9rem;
+  letter-spacing:.01em;
+  padding:7px 0;
+}
+.shloka-track{
+  display:inline-flex;
+  gap:48px;
+  padding-left:100%;
+  animation:shlokaScroll 32s linear infinite;
+}
+.shloka-bar:hover .shloka-track{animation-play-state:paused;}
+@keyframes shlokaScroll{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+
+/* ---------- Temple Arch Photo Frame ---------- */
+.about-photo{border-radius:160px 160px 16px 16px !important;}
+.about-photo img{border-radius:160px 160px 16px 16px !important;}
+.about-photo::before{border-radius:152px 152px 12px 12px !important;}
+
+/* ---------- Stotra & Aarti Tabs ---------- */
+.stotra-box{
+  margin-top:46px;
+  background:var(--ivory);
+  border:2px solid rgba(201,162,39,.5);
+  border-radius:18px;
+  padding:30px;
+  box-shadow:var(--shadow);
+}
+.stotra-head{text-align:center;margin-bottom:20px;}
+.stotra-head h3{font-size:1.55rem;color:var(--maroon);}
+.stotra-tabs{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:22px;
+}
+.stotra-tab{
+  border:1.5px solid var(--gold);
+  background:var(--cream);
+  color:var(--maroon);
+  padding:8px 18px;
+  border-radius:26px;
+  font-weight:600;
+  font-size:.93rem;
+  cursor:pointer;
+  transition:all .2s;
+}
+.stotra-tab.active,.stotra-tab:hover{
+  background:linear-gradient(135deg,var(--maroon),var(--maroon-3));
+  color:var(--gold-light);
+  border-color:var(--maroon);
+}
+.stotra-panel{
+  display:none;
+  max-width:740px;
+  margin:0 auto;
+  text-align:center;
+  background:#fff;
+  border:1px dashed var(--gold);
+  border-radius:14px;
+  padding:24px 22px;
+  color:#3c2214;
+  font-size:1.02rem;
+  line-height:1.9;
+}
+.stotra-panel.active{display:block;animation:fadeUp .35s ease;}
+
+/* ---------- Floating Quick Actions ---------- */
+.floating-actions{
+  position:fixed;
+  bottom:22px;
+  left:22px;
+  z-index:90;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.float-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:10px 16px;
+  border-radius:28px;
+  font-size:.88rem;
+  font-weight:600;
+  box-shadow:0 12px 26px -8px rgba(0,0,0,.45);
+  transition:transform .2s;
+}
+.float-pill:hover{transform:translateY(-3px);}
+.float-seva{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--maroon-text);}
+.float-wa{background:#1b8a4b;color:#fff;}
+
+@media (max-width:600px){
+  .floating-actions{left:12px;bottom:14px;}
+  .float-pill{padding:8px 12px;font-size:.8rem;}
+}
+
+/* ---------- Renovation & Progress ---------- */
+.bg-cream{background:var(--cream);}
+.reno-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.reno-card{
+  background:var(--ivory);
+  border:1.5px solid rgba(201,162,39,.45);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 14px 34px -20px rgba(43,20,12,.35);
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s,box-shadow .25s;
+}
+.reno-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px -18px rgba(43,20,12,.45);}
+.reno-card.reno-active{border:2px solid var(--saffron);}
+.reno-img-wrap{position:relative;height:218px;overflow:hidden;background:var(--maroon);}
+.reno-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease;}
+.reno-card:hover .reno-img-wrap img{transform:scale(1.04);}
+.reno-wave{
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  width:100%;
+  height:36px;
+  display:block;
+  z-index:3;
+  pointer-events:none;
+}
+.reno-wave-back{fill:rgba(201,162,39,.3);}
+.reno-card.reno-active .reno-wave-back{fill:rgba(232,99,28,.26);}
+.reno-wave-front{fill:var(--ivory);}
+.reno-wave-line{
+  stroke:var(--gold);
+  stroke-width:2.2;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+}
+.reno-card.reno-active .reno-wave-line{stroke:var(--saffron);}
+.reno-badge{
+  position:absolute;top:12px;left:12px;z-index:3;
+  padding:5px 12px;border-radius:20px;font-size:.8rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.reno-old{background:var(--maroon);color:var(--gold-light);border:1px solid var(--gold);}
+.reno-progress{background:var(--saffron);color:#fff;}
+.reno-upcoming{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--maroon-text);}
+.reno-future-box{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--maroon),var(--maroon-3));
+  color:var(--gold-light);text-align:center;padding:20px;
+}
+.reno-future-icon{font-size:3rem;margin-bottom:8px;}
+.reno-future-title{font-family:'Noto Serif Devanagari',serif;font-weight:700;font-size:1.15rem;}
+.reno-body{padding:14px 22px 22px;flex:1;display:flex;flex-direction:column;}
+.reno-body h3{font-size:1.2rem;margin-bottom:8px;color:var(--maroon);}
+.reno-body p{font-size:.93rem;color:#4a3121;margin:0 0 12px;}
+.reno-progress-wrap{
+  background:#fff;border:1px solid rgba(201,162,39,.45);border-radius:10px;
+  padding:10px 12px;margin-bottom:14px;
+}
+.reno-progress-head{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:6px;color:var(--maroon);}
+.reno-progress-head strong{color:var(--saffron-deep);}
+.reno-progress-bar{height:8px;background:#f0e0bd;border-radius:99px;overflow:hidden;}
+.reno-progress-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:99px;}
+.reno-list{list-style:none;padding:0;margin:auto 0 0;display:grid;gap:6px;font-size:.88rem;color:#5b3e2e;}
+.reno-list li::before{content:"✦ ";color:var(--saffron);}
+.reno-appeal{
+  margin-top:28px;
+  background:linear-gradient(135deg,var(--maroon),var(--maroon-2));
+  border:2px solid var(--gold);
+  border-radius:16px;
+  padding:22px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  color:#f2e6cd;
+}
+.reno-appeal h4{color:var(--gold-light);margin:0 0 4px;font-size:1.18rem;}
+.reno-appeal p{margin:0;font-size:.92rem;color:#e7d3af;}
+@media (max-width:920px){.reno-grid{grid-template-columns:1fr;}}
+
+@media print{
+  .floating-actions,.shloka-bar,.to-top{display:none !important;}
+  body *{visibility:hidden !important;}
+  #printable-pavti,#printable-pavti *{visibility:visible !important;}
+  #printable-pavti{
+    position:fixed;
+    left:0;top:0;width:100%;
+    box-shadow:none;
+    margin:0;
+  }
 }
