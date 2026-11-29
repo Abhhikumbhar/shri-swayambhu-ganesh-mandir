@@ -45,7 +45,7 @@
     "postalCode": "416410",
     "addressCountry": "IN"
   },
-  "telephone": "+91-9850888184",
+  "telephone": ["+91-9112157136", "+91-9850888184"],
   "religiousDenomination": "Hinduism",
   "description": "श्री क्षेत्र स्वयंभू गणेश मंदिर हे सांगली जिल्ह्यातील मिरज तालुक्यातील कवलापूर गावाच्या हद्दीत किसानपूर (रसुलवाडी) येथे वसलेले स्वयंभू गणरायाचे जागृत देवस्थान आहे."
 }
@@ -648,12 +648,9 @@
 
           <div class="qr-card">
             <div class="qr-amount-badge">देणगी रक्कम: <strong id="qr-amount-display">₹१०१</strong></div>
-            <div id="upi-qr-box" class="qr-box" aria-label="UPI Payment QR Code"></div>
-            <div class="upi-id-row">
-              <span>UPI ID: <strong id="upi-id-text">9850888184@ybl</strong></span>
-              <button type="button" id="copy-upi-btn" class="copy-btn">कॉपी करा</button>
+            <div class="qr-box">
+              <img src="images/annachhatra-qr.jpg" alt="अन्नछत्र ऑनलाईन देणगीसाठी QR कोड" class="qr-static-img">
             </div>
-            <a id="upi-deep-link" href="#" class="btn btn-gold upi-pay-btn">📱 मोबाईल UPI App ने Pay करा</a>
           </div>
 
           <div class="utr-box">
@@ -668,41 +665,122 @@
       <!-- Generated Online Pavti -->
       <div id="pavti-result" class="pavti-wrapper" hidden>
         <div id="printable-pavti" class="pavti-card">
-          <div class="pavti-header">
-            <div class="pavti-om">ॐ</div>
-            <div>
+          <div class="pavti-corner pavti-tl" aria-hidden="true">❖</div>
+          <div class="pavti-corner pavti-tr" aria-hidden="true">❖</div>
+          <div class="pavti-corner pavti-bl" aria-hidden="true">❖</div>
+          <div class="pavti-corner pavti-br" aria-hidden="true">❖</div>
+
+          <div class="pavti-arch-banner">
+            <svg class="pavti-shikhar-svg" viewBox="0 0 700 220" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="shikharMaroon" cx="50%" cy="22%" r="72%">
+                  <stop offset="0%" stop-color="#4f2310"/>
+                  <stop offset="65%" stop-color="#2f150c"/>
+                  <stop offset="100%" stop-color="#220e07"/>
+                </radialGradient>
+                <linearGradient id="shikharGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#C9A227"/>
+                  <stop offset="50%" stop-color="#F1D47A"/>
+                  <stop offset="100%" stop-color="#C9A227"/>
+                </linearGradient>
+              </defs>
+              <path
+                d="M 8,132
+                   Q 32,102 64,104
+                   Q 92,76 128,82
+                   Q 160,54 198,62
+                   Q 234,34 274,40
+                   Q 314,14 350,4
+                   Q 386,14 426,40
+                   Q 466,34 502,62
+                   Q 540,54 572,82
+                   Q 608,76 636,104
+                   Q 668,102 692,132
+                   L 692,208 Q 692,216 682,216
+                   L 18,216 Q 8,216 8,208 Z"
+                fill="url(#shikharMaroon)"
+                stroke="url(#shikharGold)"
+                stroke-width="2.5"
+              />
+              <path
+                d="M 14,135
+                   Q 37,108 67,110
+                   Q 94,84 130,89
+                   Q 162,62 199,69
+                   Q 235,42 275,47
+                   Q 314,22 350,12
+                   Q 386,22 425,47
+                   Q 465,42 501,69
+                   Q 538,62 570,89
+                   Q 606,84 633,110
+                   Q 663,108 686,135"
+                fill="none"
+                stroke="#E9C766"
+                stroke-width="1"
+                stroke-opacity="0.55"
+              />
+            </svg>
+            <div class="pavti-arch-content">
+              <div class="pavti-murti-frame">
+                <img src="images/ganpati-pavti.jpg" alt="श्री स्वयंभू गणेश मूर्ती">
+              </div>
               <div class="pavti-mantra">॥ श्री गणेशाय नमः ॥</div>
               <h4>श्री क्षेत्र स्वयंभू गणेश मंदिर</h4>
               <p>किसानपूर (रसुलवाडी), मानमोडी फाटा, कवलापूर, ता. मिरज, जि. सांगली – ४१६४१०</p>
-              <span class="pavti-badge">अधिकृत ऑनलाईन सेवा / देणगी पावती</span>
             </div>
           </div>
 
-          <div class="pavti-meta">
-            <div>पावती क्र.: <strong id="p-receipt-no"></strong></div>
-            <div>दिनांक व वेळ: <strong id="p-date"></strong></div>
+          <div class="pavti-meta-pillbar">
+            <div class="pavti-meta-item">पावती क्र.: <strong id="p-receipt-no"></strong></div>
+            <div class="pavti-badge-pill">देणगी पावती</div>
+            <div class="pavti-meta-item">दिनांक: <strong id="p-date"></strong></div>
           </div>
 
-          <table class="pavti-table">
-            <tbody>
-              <tr><th>भाविकाचे नाव</th><td id="p-name"></td></tr>
-              <tr><th>मोबाईल / WhatsApp</th><td id="p-phone"></td></tr>
-              <tr><th>गाव / शहर</th><td id="p-city"></td></tr>
-              <tr><th>सेवेचा प्रकार</th><td id="p-seva"></td></tr>
-              <tr id="p-note-row"><th>संकल्प / सूचना</th><td id="p-note"></td></tr>
-              <tr><th>पेमेंट माध्यम</th><td>UPI स्कॅनर (UTR: <strong id="p-utr"></strong>)</td></tr>
-              <tr class="pavti-total-row"><th>अर्पण केलेली रक्कम</th><td id="p-amount"></td></tr>
-            </tbody>
-          </table>
+          <div class="pavti-body-wrap">
+            <img src="images/ganpati-pavti.jpg" alt="" class="pavti-watermark" aria-hidden="true">
+            <div class="pavti-grid">
+              <div class="pavti-field">
+                <span class="pavti-label">भाविकाचे नाव</span>
+                <strong class="pavti-val" id="p-name"></strong>
+              </div>
+              <div class="pavti-field">
+                <span class="pavti-label">मोबाईल / WhatsApp</span>
+                <strong class="pavti-val" id="p-phone"></strong>
+              </div>
+              <div class="pavti-field">
+                <span class="pavti-label">गाव / शहर</span>
+                <strong class="pavti-val" id="p-city"></strong>
+              </div>
+              <div class="pavti-field">
+                <span class="pavti-label">सेवेचा प्रकार</span>
+                <strong class="pavti-val" id="p-seva"></strong>
+              </div>
+              <div class="pavti-field" id="p-note-row">
+                <span class="pavti-label">संकल्प / सूचना</span>
+                <strong class="pavti-val" id="p-note"></strong>
+              </div>
+              <div class="pavti-field">
+                <span class="pavti-label">पेमेंट माध्यम</span>
+                <strong class="pavti-val">UPI स्कॅनर (UTR: <span id="p-utr"></span>)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="pavti-amount-wrap">
+            <div class="pavti-amount-pill">
+              <span>अर्पण केलेली रक्कम:</span>
+              <strong id="p-amount"></strong>
+            </div>
+          </div>
 
           <div class="pavti-footer">
             <div>
-              <p class="pavti-bless">॥ गणपती बाप्पा मोरया! श्री गणरायाची कृपा सदैव राहो ॥</p>
-              <small>ही संगणकाद्वारे तयार केलेली डिजिटल पावती आहे.</small>
+              <p class="pavti-bless">॥ श्री गणरायाच्या कृपेने आपणास सुख, समृद्धी व उत्तम आरोग्य लाभो ॥</p>
+              <small>ही संगणकाद्वारे तयार केलेली अधिकृत डिजिटल पावती आहे.</small>
             </div>
-            <div class="pavti-seal">
+            <div class="pavti-seal-circle">
               <span>विश्वस्त मंडळ</span>
-              <small>स्वयंभू गणेश मंदिर, कवलापूर</small>
+              <small>स्वयंभू गणेश मंदिर<br>कवलापूर</small>
             </div>
           </div>
         </div>
@@ -895,14 +973,14 @@
       <div class="contact-item">
         <div class="icon">📞</div>
         <div>
-          <h4>मंदिर संपर्क क्रमांक</h4>
-          <a class="val" href="tel:+919850888184">+91 98508 88184</a>
+          <h4>मंदिर संपर्क क्रमांक (Calling)</h4>
+          <a class="val" href="tel:+919112157136">+91 91121 57136</a>
         </div>
       </div>
       <div class="contact-item">
         <div class="icon">💬</div>
         <div>
-          <h4>व्हॉट्सअ‍ॅप</h4>
+          <h4>व्हॉट्सअ‍ॅप (WhatsApp)</h4>
           <a class="val" href="https://wa.me/919850888184" target="_blank" rel="noopener">+91 98508 88184</a>
         </div>
       </div>
@@ -980,7 +1058,8 @@
       <div>
         <h5>संपर्क</h5>
         <ul>
-          <li>📞 <a href="tel:+919850888184">+91 98508 88184</a></li>
+          <li>📞 <a href="tel:+919112157136">+91 91121 57136</a> (Calling)</li>
+          <li>💬 <a href="https://wa.me/919850888184" target="_blank" rel="noopener">+91 98508 88184</a> (WhatsApp)</li>
           <li>📍 कवलापूर, ता. मिरज, जि. सांगली</li>
           <li><a href="#contact">पूर्ण संपर्क तपशील</a></li>
         </ul>
@@ -998,6 +1077,7 @@
 <!-- Floating Quick Actions -->
 <div class="floating-actions" aria-label="त्वरित सेवा">
   <a href="#seva-payment-box" class="float-pill float-seva">🧾 ऑनलाईन देणगी</a>
+  <a href="tel:+919112157136" class="float-pill float-call">📞 कॉल करा</a>
   <a href="https://wa.me/919850888184" target="_blank" rel="noopener" class="float-pill float-wa">💬 WhatsApp</a>
 </div>
 
@@ -1007,7 +1087,6 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
