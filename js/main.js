@@ -29,21 +29,51 @@ document.addEventListener('DOMContentLoaded', function () {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* Lightbox for gallery */
+  /* Lightbox for gallery with slide navigation */
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
-  document.querySelectorAll('.gallery-item img').forEach(function (img) {
-    img.addEventListener('click', function () {
-      if (!lightbox) return;
-      lightboxImg.src = img.getAttribute('src');
-      lightboxImg.alt = img.getAttribute('alt') || '';
-      lightbox.classList.add('open');
-    });
-  });
+  var lightboxCap = document.getElementById('lightbox-caption');
   var lbClose = document.querySelector('.lightbox-close');
-  if (lbClose) lbClose.addEventListener('click', function () { lightbox.classList.remove('open'); });
-  if (lightbox) lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) lightbox.classList.remove('open');
+  var lbPrev = document.getElementById('lbPrevBtn');
+  var lbNext = document.getElementById('lbNextBtn');
+  var currentLbIdx = 0;
+
+  function showLightboxSlide(idx) {
+    if (!lightbox || !lightboxImg || !window._galleryData || !window._galleryData.length) return;
+    if (idx < 0) idx = window._galleryData.length - 1;
+    if (idx >= window._galleryData.length) idx = 0;
+    currentLbIdx = idx;
+    var photo = window._galleryData[idx];
+    lightboxImg.src = photo.src;
+    lightboxImg.alt = photo.alt;
+    if (lightboxCap) lightboxCap.textContent = photo.caption;
+  }
+
+  function openLightbox(idx) {
+    if (!lightbox) return;
+    showLightboxSlide(idx);
+    lightbox.classList.add('open');
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+  }
+
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', function (e) { e.stopPropagation(); showLightboxSlide(currentLbIdx - 1); });
+  if (lbNext) lbNext.addEventListener('click', function (e) { e.stopPropagation(); showLightboxSlide(currentLbIdx + 1); });
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (lightbox && lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showLightboxSlide(currentLbIdx - 1);
+      if (e.key === 'ArrowRight') showLightboxSlide(currentLbIdx + 1);
+    }
   });
 
   /* FAQ accordion */
@@ -334,14 +364,265 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  /* Gallery filter tabs (Masonry + Show More) */
+  /* ================= GALLERY SLIDE ANIMATION & CAROUSEL ================= */
   var galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+  var galleryTrack = document.getElementById('galleryTrack');
+  var continuousTrack = document.getElementById('continuousTrack');
+  var sliderCatBadge = document.getElementById('sliderCatBadge');
+  var sliderCountBadge = document.getElementById('sliderCountBadge');
+  var sliderProgressFill = document.getElementById('sliderProgressFill');
+  var sliderAutoBtn = document.getElementById('sliderAutoBtn');
+  var sliderAutoIcon = document.getElementById('sliderAutoIcon');
+  var sliderAutoText = document.getElementById('sliderAutoText');
+  var galleryPrevBtn = document.getElementById('galleryPrevBtn');
+  var galleryNextBtn = document.getElementById('galleryNextBtn');
+  var viewSliderBtn = document.getElementById('view-slider-btn');
+  var viewGridBtn = document.getElementById('view-grid-btn');
+  var gallerySliderBox = document.getElementById('gallery-slider-box');
+  var galleryGridBox = document.getElementById('gallery-grid-box');
+  var galleryViewport = document.getElementById('galleryViewport');
   var galleryMoreWrap = document.getElementById('gallery-more-wrap');
   var galleryMoreBtn = document.getElementById('gallery-more-btn');
-  var activeGalleryFilter = 'idol';
-  var galleryExpanded = false;
-  var GALLERY_LIMIT = 6;
 
+  var activeGalleryFilter = 'all';
+  var galleryExpanded = false;
+  var GALLERY_LIMIT = 9;
+
+  var currentSlides = [];
+  var currentSlideIdx = 0;
+  var isAutoPlaying = true;
+  var progressInterval = null;
+  var slideDuration = 4000;
+  var progressStep = 50;
+  var currentProgress = 0;
+
+  var categoryLabels = {
+    all: 'सर्व फोटो संग्रह (३७)',
+    idol: 'श्री स्वयंभू मूर्ती व गर्भगृह',
+    uttsav: 'उत्सव, आरती व भक्तगण',
+    construction: 'जुने मंदिर ते नवीन बांधकाम'
+  };
+
+  function toMarathiNumerals(n) {
+    var digits = ['०','१','२','३','४','५','६','७','८','९'];
+    var str = (n < 10 ? '0' + n : '' + n);
+    return str.replace(/[0-9]/g, function (d) { return digits[parseInt(d, 10)]; });
+  }
+
+  // Parse all 37 gallery photos
+  var allGalleryData = galleryItems.map(function (it, idx) {
+    var img = it.querySelector('img');
+    var cap = it.querySelector('.cap');
+    return {
+      id: idx,
+      src: img ? img.getAttribute('src') : '',
+      alt: img ? img.getAttribute('alt') || '' : '',
+      cat: it.getAttribute('data-cat') || 'all',
+      caption: cap ? cap.textContent.trim() : (img ? img.getAttribute('alt') : '')
+    };
+  });
+  window._galleryData = allGalleryData;
+
+  // Build Continuous Infinite Slide Strip (Marathon Reel)
+  if (continuousTrack && allGalleryData.length) {
+    var loopData = allGalleryData.concat(allGalleryData);
+    loopData.forEach(function (data) {
+      var thumb = document.createElement('div');
+      thumb.className = 'continuous-thumb';
+      thumb.setAttribute('data-target-id', data.id);
+      thumb.title = data.caption;
+      thumb.innerHTML = '<img src="' + data.src + '" alt="' + data.alt + '" loading="lazy">';
+      thumb.addEventListener('click', function () {
+        goToSlideById(data.id);
+      });
+      continuousTrack.appendChild(thumb);
+    });
+  }
+
+  // Render main slider track
+  function renderSlider(filterCat) {
+    if (!galleryTrack) return;
+    filterCat = filterCat || 'all';
+
+    currentSlides = allGalleryData.filter(function (item) {
+      return filterCat === 'all' || item.cat === filterCat;
+    });
+
+    galleryTrack.innerHTML = '';
+    currentSlides.forEach(function (slide, sIdx) {
+      var slideEl = document.createElement('div');
+      slideEl.className = 'gallery-slide';
+      slideEl.setAttribute('data-index', sIdx);
+      slideEl.setAttribute('data-photo-id', slide.id);
+
+      slideEl.innerHTML =
+        '<img src="' + slide.src + '" alt="' + slide.alt + '" loading="' + (sIdx === 0 ? 'eager' : 'lazy') + '">' +
+        '<div class="slide-caption">' +
+          '<div class="slide-caption-title">' + slide.caption + '</div>' +
+          '<div class="slide-caption-hint">🔍 क्लिक करून मोठे पहा</div>' +
+        '</div>';
+
+      slideEl.addEventListener('click', function () {
+        openLightbox(slide.id);
+      });
+
+      galleryTrack.appendChild(slideEl);
+    });
+
+    currentSlideIdx = 0;
+    updateSlidePosition(false);
+    resetAutoPlayTimer();
+  }
+
+  function updateSlidePosition(animated) {
+    if (!galleryTrack || !currentSlides.length) return;
+    if (animated === undefined) animated = true;
+
+    galleryTrack.style.transition = animated ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+    galleryTrack.style.transform = 'translateX(-' + (currentSlideIdx * 100) + '%)';
+
+    var currentItem = currentSlides[currentSlideIdx];
+    if (currentItem) {
+      if (sliderCatBadge) {
+        sliderCatBadge.textContent = categoryLabels[currentItem.cat] || 'श्री स्वयंभू गणेश दर्शन';
+      }
+      if (sliderCountBadge) {
+        sliderCountBadge.textContent = toMarathiNumerals(currentSlideIdx + 1) + ' / ' + toMarathiNumerals(currentSlides.length);
+      }
+      document.querySelectorAll('.continuous-thumb').forEach(function (t) {
+        var tid = parseInt(t.getAttribute('data-target-id'), 10);
+        t.classList.toggle('is-active', tid === currentItem.id);
+      });
+    }
+  }
+
+  function nextSlide() {
+    if (!currentSlides.length) return;
+    currentSlideIdx = (currentSlideIdx + 1) % currentSlides.length;
+    updateSlidePosition(true);
+    resetProgress();
+  }
+
+  function prevSlide() {
+    if (!currentSlides.length) return;
+    currentSlideIdx = (currentSlideIdx - 1 + currentSlides.length) % currentSlides.length;
+    updateSlidePosition(true);
+    resetProgress();
+  }
+
+  function goToSlideById(photoId) {
+    var foundIdx = currentSlides.findIndex(function (s) { return s.id === photoId; });
+    if (foundIdx === -1) {
+      activeGalleryFilter = 'all';
+      document.querySelectorAll('.gallery-tab').forEach(function (t) {
+        t.classList.toggle('active', t.getAttribute('data-filter') === 'all');
+      });
+      renderSlider('all');
+      foundIdx = currentSlides.findIndex(function (s) { return s.id === photoId; });
+    }
+    if (foundIdx !== -1) {
+      currentSlideIdx = foundIdx;
+      updateSlidePosition(true);
+      resetProgress();
+      if (gallerySliderBox) {
+        gallerySliderBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  }
+
+  function resetProgress() {
+    currentProgress = 0;
+    if (sliderProgressFill) sliderProgressFill.style.width = '0%';
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    if (!isAutoPlaying) return;
+    progressInterval = setInterval(function () {
+      currentProgress += (progressStep / slideDuration) * 100;
+      if (sliderProgressFill) {
+        sliderProgressFill.style.width = Math.min(currentProgress, 100) + '%';
+      }
+      if (currentProgress >= 100) {
+        nextSlide();
+      }
+    }, progressStep);
+  }
+
+  function stopAutoPlay() {
+    if (progressInterval) clearInterval(progressInterval);
+    progressInterval = null;
+  }
+
+  function resetAutoPlayTimer() {
+    resetProgress();
+    if (isAutoPlaying) startAutoPlay();
+  }
+
+  if (galleryPrevBtn) {
+    galleryPrevBtn.addEventListener('click', prevSlide);
+  }
+  if (galleryNextBtn) {
+    galleryNextBtn.addEventListener('click', nextSlide);
+  }
+
+  if (sliderAutoBtn) {
+    sliderAutoBtn.addEventListener('click', function () {
+      isAutoPlaying = !isAutoPlaying;
+      if (sliderAutoIcon) sliderAutoIcon.textContent = isAutoPlaying ? '⏸' : '▶';
+      if (sliderAutoText) sliderAutoText.textContent = isAutoPlaying ? 'स्लाइड चालू' : 'स्लाइड थांबवली';
+      if (isAutoPlaying) startAutoPlay();
+      else stopAutoPlay();
+    });
+  }
+
+  if (galleryViewport) {
+    galleryViewport.addEventListener('mouseenter', function () {
+      if (isAutoPlaying) stopAutoPlay();
+    });
+    galleryViewport.addEventListener('mouseleave', function () {
+      if (isAutoPlaying) startAutoPlay();
+    });
+
+    var touchStartX = 0;
+    galleryViewport.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+      if (isAutoPlaying) stopAutoPlay();
+    }, { passive: true });
+
+    galleryViewport.addEventListener('touchend', function (e) {
+      var touchEndX = e.changedTouches[0].screenX;
+      var diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+      if (isAutoPlaying) startAutoPlay();
+    }, { passive: true });
+  }
+
+  // View Switcher (Slider vs Grid)
+  if (viewSliderBtn && viewGridBtn && gallerySliderBox && galleryGridBox) {
+    viewSliderBtn.addEventListener('click', function () {
+      viewSliderBtn.classList.add('active');
+      viewGridBtn.classList.remove('active');
+      gallerySliderBox.style.display = 'block';
+      galleryGridBox.style.display = 'none';
+      updateSlidePosition(false);
+      resetAutoPlayTimer();
+    });
+
+    viewGridBtn.addEventListener('click', function () {
+      viewGridBtn.classList.add('active');
+      viewSliderBtn.classList.remove('active');
+      gallerySliderBox.style.display = 'none';
+      galleryGridBox.style.display = 'block';
+      stopAutoPlay();
+      applyGalleryFilter();
+    });
+  }
+
+  // Filter tabs for both slider & grid
   function applyGalleryFilter() {
     var matched = 0;
     var totalMatched = 0;
@@ -369,24 +650,34 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  if (galleryItems.length) {
-    applyGalleryFilter();
-    document.querySelectorAll('.gallery-tab').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        activeGalleryFilter = tab.getAttribute('data-filter') || 'idol';
-        galleryExpanded = false;
-        document.querySelectorAll('.gallery-tab').forEach(function (t) { t.classList.remove('active'); });
-        tab.classList.add('active');
-        applyGalleryFilter();
-      });
+  document.querySelectorAll('.gallery-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var filterCat = tab.getAttribute('data-filter') || 'all';
+      activeGalleryFilter = filterCat;
+      galleryExpanded = false;
+      document.querySelectorAll('.gallery-tab').forEach(function (t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      renderSlider(filterCat);
+      applyGalleryFilter();
     });
-    if (galleryMoreBtn) {
-      galleryMoreBtn.addEventListener('click', function () {
-        galleryExpanded = !galleryExpanded;
-        applyGalleryFilter();
-      });
-    }
+  });
+
+  if (galleryMoreBtn) {
+    galleryMoreBtn.addEventListener('click', function () {
+      galleryExpanded = !galleryExpanded;
+      applyGalleryFilter();
+    });
   }
+
+  // Hook initial grid item click to lightbox
+  galleryItems.forEach(function (item, idx) {
+    item.addEventListener('click', function () {
+      openLightbox(idx);
+    });
+  });
+
+  // Start initial slider
+  renderSlider('all');
 
   /* Hero 16:9 Crossfade Slideshow */
   var heroSlides = document.querySelectorAll('.hero-slide');

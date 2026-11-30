@@ -272,17 +272,67 @@
   <div class="container-wide">
     <div class="section-head reveal">
       <div class="eyebrow">छायाचित्र दालन</div>
-      <h2>श्री गणरायाची फोटो गॅलरी</h2>
-      <p>जुने मंदिर ते सध्याचे बांधकाम, श्री स्वयंभू गणेशमूर्ती दर्शन आणि उत्सव सोहळ्यांची अस्सल छायाचित्रे.</p>
+      <h2>श्री गणरायाची फोटो गॅलरी (स्लाइड शो)</h2>
+      <p>जुने मंदिर ते सध्याचे बांधकाम, श्री स्वयंभू गणेशमूर्ती दर्शन आणि उत्सव सोहळ्यांची सर्व ३७+ छायाचित्रे स्लाइड स्वरूपात.</p>
     </div>
 
-    <div class="gallery-tabs reveal" role="tablist">
-      <button type="button" class="gallery-tab active" data-filter="idol">🪔 श्री स्वयंभू मूर्ती व गर्भगृह</button>
-      <button type="button" class="gallery-tab" data-filter="uttsav">🙏 उत्सव, आरती व भक्तगण</button>
-      <button type="button" class="gallery-tab" data-filter="construction">🏗️ जुने मंदिर व नवीन बांधकाम</button>
-      <button type="button" class="gallery-tab" data-filter="all">सर्व फोटो</button>
+    <!-- Gallery Controls (Categories + View Switcher) -->
+    <div class="gallery-controls reveal">
+      <div class="gallery-tabs" role="tablist">
+        <button type="button" class="gallery-tab active" data-filter="all">सर्व फोटो (३७)</button>
+        <button type="button" class="gallery-tab" data-filter="idol">🪔 श्री स्वयंभू मूर्ती (६)</button>
+        <button type="button" class="gallery-tab" data-filter="uttsav">🙏 उत्सव व आरती (१३)</button>
+        <button type="button" class="gallery-tab" data-filter="construction">🏗️ जुने मंदिर व बांधकाम (१८)</button>
+      </div>
+      <div class="gallery-view-toggle">
+        <button type="button" class="view-btn active" id="view-slider-btn">🎞️ स्लाइड शो</button>
+        <button type="button" class="view-btn" id="view-grid-btn">🖼️ ग्रिड व्ह्यू</button>
+      </div>
     </div>
 
+    <!-- 1. SLIDE ANIMATION SHOWCASE (Active by default) -->
+    <div id="gallery-slider-box" class="gallery-slider-box reveal">
+      <div class="slider-header-bar">
+        <div class="slider-status">
+          <span class="slide-cat-badge" id="sliderCatBadge">श्री स्वयंभू गणेश दर्शन</span>
+          <span class="slide-count-badge" id="sliderCountBadge">०१ / ३७</span>
+        </div>
+        <div class="slider-auto-toggle">
+          <button type="button" class="slider-pause-btn" id="sliderAutoBtn" title="ऑटो-स्लाइड थांबवा / सुरू करा">
+            <span id="sliderAutoIcon">⏸</span> <span id="sliderAutoText">स्लाइड चालू</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-slider-viewport" id="galleryViewport">
+        <div class="gallery-slider-track" id="galleryTrack">
+          <!-- Populated by JS with smooth slide animation -->
+        </div>
+
+        <!-- Left / Right Nav Arrows -->
+        <button type="button" class="slider-nav-btn prev-btn" id="galleryPrevBtn" aria-label="मागील फोटो">❮</button>
+        <button type="button" class="slider-nav-btn next-btn" id="galleryNextBtn" aria-label="पुढील फोटो">❯</button>
+
+        <!-- Progress bar -->
+        <div class="slider-progress-bar"><div class="slider-progress-fill" id="sliderProgressFill"></div></div>
+      </div>
+
+      <!-- Continuous Infinite Slide Strip (Marathon Reel) -->
+      <div class="gallery-continuous-wrap">
+        <div class="continuous-title">
+          <span>💫 अखंड स्लाइडिंग फोटो रीळ (क्लिक करून मोठा फोटो पहा)</span>
+          <span class="continuous-count">३७ फोटो सलग प्रवाहात</span>
+        </div>
+        <div class="continuous-track-viewport">
+          <div class="continuous-track" id="continuousTrack">
+            <!-- Continuous slide thumbnails -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. GRID VIEW (Available via toggle) -->
+    <div id="gallery-grid-box" class="gallery-grid-box" style="display:none;">
     <div class="gallery-grid reveal">
       <!-- 1. श्री स्वयंभू मूर्ती व गर्भगृह -->
       <div class="gallery-item" data-cat="idol">
@@ -441,6 +491,7 @@
     <div class="gallery-more-wrap reveal" id="gallery-more-wrap" hidden>
       <button type="button" id="gallery-more-btn" class="btn btn-gold">📸 अजून फोटो पहा</button>
     </div>
+    </div> <!-- /#gallery-grid-box -->
   </div>
 </section>
 
@@ -1462,10 +1513,15 @@
   </a>
 </nav>
 
-<!-- Lightbox -->
+<!-- Lightbox with Slide Navigation -->
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" aria-label="बंद करा">×</button>
-  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav-btn lb-prev" id="lbPrevBtn" aria-label="मागील फोटो">❮</button>
+  <button class="lightbox-nav-btn lb-next" id="lbNextBtn" aria-label="पुढील फोटो">❯</button>
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
 </div>
 
 <script src="js/main.js"></script>
