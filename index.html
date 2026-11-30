@@ -112,9 +112,52 @@
     </div>
   </div>
   <div class="hero-scroll">खाली स्क्रोल करा<span class="dot"></span></div>
-</section>
 
-<div class="garland"></div>
+  <!-- Hero Sacred Multi-Layer Wave Divider -->
+  <div class="hero-wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="wGoldAura" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A227" stop-opacity="0.45"/>
+          <stop offset="35%" stop-color="#E9C766" stop-opacity="0.75"/>
+          <stop offset="70%" stop-color="#FFE082" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#C9A227" stop-opacity="0.45"/>
+        </linearGradient>
+        <linearGradient id="wSaffronGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#E8631C" stop-opacity="0.40"/>
+          <stop offset="40%" stop-color="#FF8A3D" stop-opacity="0.68"/>
+          <stop offset="80%" stop-color="#E8631C" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#D45512" stop-opacity="0.55"/>
+        </linearGradient>
+        <linearGradient id="wCreamTrans" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FBF3E1" stop-opacity="0.6"/>
+          <stop offset="50%" stop-color="#FFFBF2" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#FBF3E1" stop-opacity="0.6"/>
+        </linearGradient>
+        <linearGradient id="wGoldCrest" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A227" stop-opacity="0.7"/>
+          <stop offset="25%" stop-color="#FFE082" stop-opacity="1"/>
+          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+          <stop offset="75%" stop-color="#E9C766" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#C9A227" stop-opacity="0.7"/>
+        </linearGradient>
+        <filter id="crestShadow" x="-5%" y="-50%" width="110%" height="200%">
+          <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#C9A227" flood-opacity="0.45"/>
+        </filter>
+      </defs>
+      <!-- Layer 1: Back Gold Aura Wave -->
+      <path class="wave-layer wave-aura" fill="url(#wGoldAura)" d="M0,32 C280,88 480,8 760,46 C1040,96 1240,16 1440,38 L1440,140 L0,140 Z"/>
+      <!-- Layer 2: Mid Saffron Glow Wave -->
+      <path class="wave-layer wave-saffron" fill="url(#wSaffronGlow)" d="M0,52 C220,18 440,96 700,42 C960,-8 1200,76 1440,32 L1440,140 L0,140 Z"/>
+      <!-- Layer 3: Warm Cream Transition Wave -->
+      <path class="wave-layer wave-cream" fill="url(#wCreamTrans)" d="M0,66 C200,35 420,105 680,62 C940,20 1180,88 1440,58 L1440,140 L0,140 Z"/>
+      <!-- Layer 4: Front Solid Ivory Wave -->
+      <path class="wave-front" fill="#FFFBF2" d="M0,76 C180,120 360,126 540,88 C720,52 900,45 1080,86 C1260,122 1380,106 1440,90 L1440,140 L0,140 Z"/>
+      <!-- Crest Accent Line with Golden Glow -->
+      <path class="wave-crest-line" fill="none" stroke="url(#wGoldCrest)" stroke-width="2.5" filter="url(#crestShadow)" vector-effect="non-scaling-stroke" d="M0,76 C180,120 360,126 540,88 C720,52 900,45 1080,86 C1260,122 1380,106 1440,90"/>
+    </svg>
+  </div>
+</section>
 
 <!-- ================= ABOUT ================= -->
 <section id="about" class="bg-ivory">
@@ -268,7 +311,7 @@
 <div class="garland"></div>
 
 <!-- ================= GALLERY ================= -->
-<section id="gallery" class="bg-maroon">
+<section id="gallery" class="bg-beige">
   <div class="container-wide">
     <div class="section-head reveal">
       <div class="eyebrow">छायाचित्र दालन</div>
