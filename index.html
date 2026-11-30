@@ -80,7 +80,6 @@
     <button class="nav-toggle" aria-label="मेनू उघडा">☰</button>
     <nav class="nav-links">
       <a href="#home">मुख्यपृष्ठ</a>
-      <a href="#live-darshan" class="nav-live-link"><span class="nav-live-dot"></span> थेट दर्शन</a>
       <a href="#about">मंदिराबद्दल</a>
       <a href="#pooja">पूजा व आरती</a>
       <a href="#festivals">उत्सव व संकष्टी</a>
@@ -107,112 +106,12 @@
     <h1 class="hero-title">श्री क्षेत्र <span>स्वयंभू गणेश मंदिर</span><br>किसानपूर–कवलापूर (रसुलवाडी)</h1>
     <p class="hero-sub">मानमोडी फाटा, तासगाव–मिरज रोड, कवलापूर, ता. मिरज, जि. सांगली. नैसर्गिकरित्या प्रकट झालेल्या स्वयंभू गणरायाचे जागृत व नवसाला पावणारे देवस्थान — जेथे श्रद्धेने येणाऱ्या प्रत्येक भाविकाला मनःशांती लाभते.</p>
     <div class="hero-actions">
-      <a href="#live-darshan" class="btn btn-saffron">🪔 थेट दर्शन व आजचे रूप</a>
+      <a href="#about" class="btn btn-saffron">🙏 मंदिराचा परिचय</a>
       <a href="#seva-payment-box" class="btn btn-gold">🧾 ऑनलाईन अभिषेक व देणगी</a>
       <a href="https://maps.app.goo.gl/ytMsvLttkMXsAq1DA?g_st=iwb" target="_blank" rel="noopener" class="btn btn-outline">📍 Google Maps दिशादर्शन</a>
     </div>
   </div>
   <div class="hero-scroll">खाली स्क्रोल करा<span class="dot"></span></div>
-</section>
-
-<div class="garland"></div>
-
-<!-- ================= LIVE DARSHAN & AAJCHE ROOP ================= -->
-<section id="live-darshan" class="live-darshan-section">
-  <div class="container-wide">
-    <div class="section-head reveal">
-      <div class="eyebrow" style="color:var(--gold-light);">थेट दर्शन व आजचे रूप</div>
-      <h2 style="color:var(--gold-light);">श्री गणरायाचे थेट दर्शन व दैनंदिन विधी</h2>
-      <p style="color:#eedbb2;">देश-विदेशातील सर्व भाविकांसाठी गर्भगृहातील स्वयंभू गणरायाचे मंगलमय दर्शन व दैनंदिन आरती क्रम.</p>
-    </div>
-
-    <div class="darshan-grid reveal">
-      <!-- Left: Interactive Darshan Player / Showcase -->
-      <div class="darshan-player-card">
-        <div class="darshan-topbar">
-          <span class="live-pill"><span class="live-dot"></span> थेट दर्शन (Live Streaming & Alankar)</span>
-          <span class="darshan-date" id="darshan-current-date">📅 आजचे मंगल दर्शन</span>
-        </div>
-        
-        <div class="darshan-stage" id="darshan-stage">
-          <img src="images/swayambhu-idol-darshan.jpg" alt="श्री स्वयंभू गणेश आजचे मंगल रूप" class="darshan-img" id="darshan-main-img">
-          <div class="darshan-glow-overlay"></div>
-        </div>
-
-        <div class="darshan-caption-bar">
-          <span class="d-flower">॥</span>
-          <span>श्री क्षेत्र स्वयंभू गणराज — किसानपूर (रसुलवाडी), कवलापूर</span>
-          <span class="d-flower">॥</span>
-        </div>
-
-        <div class="darshan-actions-bar">
-          <button type="button" class="btn-darshan-act" id="bell-chime-btn" title="मंदिराची घंटा वाजवा">
-            🔔 <span>घंटा नाद करा</span>
-          </button>
-          <button type="button" class="btn-darshan-act" id="flower-shower-btn" title="बाप्पा चरणी फुले अर्पण करा">
-            🌺 <span>पुष्प अर्पण करा</span>
-          </button>
-          <button type="button" class="btn-darshan-act" id="toggle-darshan-photo-btn" title="दुसरे रूप पहा">
-            🔄 <span>अलंकार दर्शन बदला</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Right: Live Aarti & Timetable Card -->
-      <div class="darshan-info-card">
-        <div class="darshan-card-head">
-          <span class="om-gold">ॐ</span>
-          <div>
-            <h3>दैनंदिन आरती व दर्शन वेळापत्रक</h3>
-            <p>गर्भगृहातील नित्य विधी व दर्शनाची निश्चित वेळ</p>
-          </div>
-        </div>
-
-        <div class="aarti-timeline">
-          <div class="aarti-time-item">
-            <div class="a-time">पहाटे ५:३०</div>
-            <div class="a-desc">
-              <strong>काकड आरती</strong>
-              <span>मंदिर उघडणे व पहाटेची प्रथम मंगल आरती</span>
-            </div>
-          </div>
-          <div class="aarti-time-item active-now">
-            <div class="a-time">सकाळी ८:००</div>
-            <div class="a-desc">
-              <strong>महापूजा व जलाभिषेक</strong>
-              <span>श्री गणरायाची पंचामृत पूजा व महाअलंकार</span>
-            </div>
-          </div>
-          <div class="aarti-time-item">
-            <div class="a-time">दुपारी १२:००</div>
-            <div class="a-desc">
-              <strong>दुपारचा नैवेद्य व आरती</strong>
-              <span>श्रींच्या चरणी नैवेद्य समर्पण विधी</span>
-            </div>
-          </div>
-          <div class="aarti-time-item">
-            <div class="a-time">संध्या. ७:३०</div>
-            <div class="a-desc">
-              <strong>सायं आरती व दीपदर्शन</strong>
-              <span>संध्याकाळची मुख्य आरती व मंत्रपुष्पांजली</span>
-            </div>
-          </div>
-          <div class="aarti-time-item">
-            <div class="a-time">रात्री ९:३०</div>
-            <div class="a-desc">
-              <strong>शेजारती</strong>
-              <span>दिवसाची अंतिम आरती व मंदिर शयन विधी</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="darshan-quick-cta">
-          <a href="#seva-payment-box" class="btn btn-gold w-100">🧾 अभिषेक ऑनलाईन बुक करा</a>
-          <a href="https://wa.me/919850888184?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6!%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A4%82%E0%A4%AD%E0%A5%82%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%20%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%E0%A4%B5%20%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A5%87%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%B2%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener" class="btn btn-saffron w-100">💬 WhatsApp वर बोला</a>
-        </div>
-      </div>
-    </div>
-  </div>
 </section>
 
 <div class="garland"></div>
@@ -1412,9 +1311,9 @@
 
 <!-- Mobile Sticky Quick Action Bar -->
 <nav class="mobile-quick-bar" aria-label="त्वरित पर्याय">
-  <a href="#live-darshan" class="quick-btn">
-    <span class="q-icon">🪔</span>
-    <span class="q-text">थेट दर्शन</span>
+  <a href="#about" class="quick-btn">
+    <span class="q-icon">🕉️</span>
+    <span class="q-text">मंदिराबद्दल</span>
   </a>
   <a href="#seva-payment-box" class="quick-btn">
     <span class="q-icon">🧾</span>
