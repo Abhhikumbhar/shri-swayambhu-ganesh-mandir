@@ -37,7 +37,13 @@
 html{scroll-behavior:smooth;}
 body{
   margin:0;
-  background:var(--cream);
+  background-color:var(--ivory);
+  background-image:
+    linear-gradient(to right, rgba(255,251,242,0.96) 0%, rgba(255,251,242,0.85) 45%, rgba(255,251,242,0.25) 100%),
+    url('../images/temple-mandala-bg.jpg');
+  background-repeat:repeat-y;
+  background-position:right top;
+  background-size:600px auto;
   color:var(--maroon-text);
   font-family:'Mukta','Noto Sans Devanagari',sans-serif;
   font-size:17.5px;
@@ -222,7 +228,7 @@ img{max-width:100%;display:block;}
 .hero-scroll .dot{width:1px;height:30px;background:linear-gradient(var(--gold-light),transparent);animation:scrollDown 1.8s infinite;}
 @keyframes scrollDown{0%{opacity:0;transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0;transform:translateY(10px);}}
 
-/* ---------- Hero Multi-Layer Wave Divider ---------- */
+/* ---------- Hero Sacred Multi-Layer Wave Divider ---------- */
 .hero-wave-divider{
   position:absolute;
   bottom:-1px;
@@ -289,7 +295,15 @@ section{padding:86px 0;}
 .bg-maroon .loc-card,.bg-maroon .light-card{color:var(--maroon-text);}
 .bg-maroon .loc-card h3,.bg-maroon .loc-card h4,.bg-maroon .light-card h3,.bg-maroon .light-card h4{color:var(--maroon);}
 .bg-maroon .loc-card p,.bg-maroon .light-card p{color:#4a3121;}
-.bg-ivory{background:var(--ivory);}
+.bg-ivory{
+  background-color:var(--ivory);
+  background-image:
+    linear-gradient(to right, rgba(255,251,242,0.96) 0%, rgba(255,251,242,0.85) 45%, rgba(255,251,242,0.22) 100%),
+    url('../images/temple-mandala-bg.jpg');
+  background-repeat:no-repeat;
+  background-position:right top;
+  background-size:620px auto;
+}
 
 /* reveal on scroll */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
@@ -869,6 +883,12 @@ footer a:hover{color:var(--gold-light);}
   html, body{
     overflow-x:hidden !important;
     width:100% !important;
+  }
+  body, .bg-ivory{
+    background-size:380px auto;
+    background-image:
+      linear-gradient(to right, rgba(255,251,242,0.95) 0%, rgba(255,251,242,0.84) 100%),
+      url('../images/temple-mandala-bg.jpg');
   }
   .container-wide{
     padding:0 16px !important;
