@@ -158,6 +158,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.querySelectorAll('.select-seva-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        document.querySelectorAll('.seva-card').forEach(function (c) { c.classList.remove('is-selected'); });
+        var parentCard = btn.closest('.seva-card');
+        if (parentCard) parentCard.classList.add('is-selected');
         var seva = btn.getAttribute('data-seva');
         var amt = btn.getAttribute('data-amount');
         if (seva && sevaTypeEl) {
