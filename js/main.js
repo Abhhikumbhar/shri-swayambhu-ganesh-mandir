@@ -365,6 +365,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var togglePhotoBtn = document.getElementById('toggle-darshan-photo-btn');
   var darshanMainImg = document.getElementById('darshan-main-img');
   var darshanPhotos = [
+    'images/swayambhu-idol-darshan.jpg',
     'images/hero-idol-grand.jpg',
     'images/idol-mukut-01.jpg',
     'images/idol-flower-wall.jpg',
