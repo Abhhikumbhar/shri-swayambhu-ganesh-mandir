@@ -282,23 +282,110 @@ section{padding:86px 0;}
   background:none;border:none;
 }
 
-/* ---------- Cards (festivals/seva) ---------- */
-.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+/* ---------- Cards (festivals) ---------- */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:28px;
+  justify-content:center;
+}
+@media (max-width:992px){
+  .card-grid{grid-template-columns:repeat(2, 1fr);gap:22px;}
+}
+@media (max-width:640px){
+  .card-grid{grid-template-columns:1fr;gap:18px;}
+}
+
 .glass-card{
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(233,199,102,.35);
-  border-radius:16px;padding:30px 26px;
-  backdrop-filter:blur(6px);
-  transition:transform .3s,border-color .3s,background .3s;
-  position:relative;overflow:hidden;
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  padding:32px 28px 28px;
+  background-color:#361b0f;
+  background-image:
+    radial-gradient(circle at 90% 12%, rgba(201,162,39,.18) 0%, transparent 55%),
+    radial-gradient(circle at 10% 88%, rgba(232,99,28,.14) 0%, transparent 50%),
+    linear-gradient(160deg, rgba(64,32,15,.94) 0%, rgba(36,16,9,.98) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C9A227' stroke-opacity='0.12' stroke-width='0.9'%3E%3Cpath d='M36 4 L42 28 L66 36 L42 44 L36 68 L30 44 L6 36 L30 28 Z'/%3E%3Ccircle cx='36' cy='36' r='11'/%3E%3Ccircle cx='36' cy='36' r='24' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E");
+  border:1.5px solid rgba(201,162,39,.42);
+  border-top:3.5px solid var(--gold);
+  box-shadow:inset 0 0 0 1px rgba(233,199,102,.12), 0 16px 36px -14px rgba(0,0,0,.6);
+  transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  display:flex;
+  flex-direction:column;
 }
-.glass-card:hover{transform:translateY(-8px);border-color:var(--gold-light);background:rgba(255,255,255,.09);}
+.glass-card::after{
+  content:'';
+  position:absolute;
+  right:-24px;
+  bottom:-24px;
+  width:110px;
+  height:110px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23C9A227' stroke-opacity='0.16' stroke-width='1.5'%3E%3Ccircle cx='50' cy='50' r='44'/%3E%3Ccircle cx='50' cy='50' r='30' stroke-dasharray='4 3'/%3E%3Cpath d='M50 8 C58 28 72 42 92 50 C72 58 58 72 50 92 C42 72 28 58 8 50 C28 42 42 28 50 8 Z'/%3E%3Ccircle cx='50' cy='50' r='10'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+  pointer-events:none;
+}
+.glass-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--gold-light);
+  border-top-color:var(--saffron);
+  box-shadow:inset 0 0 0 1px rgba(233,199,102,.25), 0 24px 48px -12px rgba(0,0,0,.75), 0 0 24px rgba(201,162,39,.25);
+}
 .glass-card .icon{
-  width:58px;height:58px;border-radius:50%;background:var(--saffron);
-  display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px;color:#fff;
+  position:relative;
+  z-index:1;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--gold-light), var(--gold));
+  border:2px solid var(--maroon);
+  outline:2px solid rgba(233,199,102,.5);
+  outline-offset:2px;
+  box-shadow:0 6px 16px -4px rgba(0,0,0,.5), 0 0 14px rgba(201,162,39,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.6rem;
+  margin-bottom:18px;
+  color:var(--maroon);
+  transition:transform .3s ease;
 }
-.glass-card h3{font-size:1.2rem;margin-bottom:8px;}
-.glass-card p{color:#d9c39a;font-size:.93rem;margin:0;}
+.glass-card:hover .icon{
+  transform:scale(1.08) rotate(4deg);
+}
+.glass-card h3{
+  position:relative;
+  z-index:1;
+  font-family:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
+  font-size:1.32rem;
+  font-weight:700;
+  color:var(--gold-light);
+  line-height:1.35;
+  margin-bottom:12px;
+  padding-bottom:10px;
+  letter-spacing:.01em;
+  text-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+.glass-card h3::after{
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:42px;
+  height:2.5px;
+  border-radius:99px;
+  background:linear-gradient(90deg, var(--saffron), var(--gold));
+}
+.glass-card p{
+  position:relative;
+  z-index:1;
+  font-family:'Mukta','Noto Sans Devanagari',sans-serif;
+  color:#f5ebd7;
+  font-size:1rem;
+  line-height:1.8;
+  margin:0;
+  font-weight:400;
+  letter-spacing:.01em;
+}
 
 .light-card{
   position:relative;
@@ -339,8 +426,10 @@ section{padding:86px 0;}
   outline:2px solid rgba(201,162,39,.55);
   outline-offset:2px;
   box-shadow:0 6px 14px -6px rgba(43,20,12,.4);
+  color:var(--maroon);
   display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px;
 }
+.light-card .icon svg{width:27px;height:27px;display:block;}
 .light-card h3{
   position:relative;
   z-index:1;
