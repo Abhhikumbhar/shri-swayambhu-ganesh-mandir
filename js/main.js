@@ -87,10 +87,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* Active nav link highlight on scroll */
+  /* Active nav link highlight on scroll (only if hash links exist) */
   var sections = document.querySelectorAll('main section[id]');
   var navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-  if (sections.length && 'IntersectionObserver' in window) {
+  if (navAnchors.length > 0 && sections.length && 'IntersectionObserver' in window) {
     var navIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var id = entry.target.getAttribute('id');

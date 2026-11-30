@@ -114,12 +114,14 @@ img{max-width:100%;display:block;}
   color:#f3e3c4;font-size:.96rem;padding:6px 2px;position:relative;
   transition:color .2s;
 }
-.nav-links a:hover{color:var(--gold-light);}
+.nav-links a:hover,
+.nav-links a.active{color:var(--gold-light);}
 .nav-links a::after{
   content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;
   background:var(--saffron);transition:width .25s;
 }
-.nav-links a:hover::after{width:100%;}
+.nav-links a:hover::after,
+.nav-links a.active::after{width:100%;}
 .nav-cta{
   background:var(--saffron);color:#fff !important;padding:8px 18px !important;
   border-radius:20px;font-weight:600;
