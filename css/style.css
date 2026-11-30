@@ -37,13 +37,7 @@
 html{scroll-behavior:smooth;}
 body{
   margin:0;
-  background-color:var(--ivory);
-  background-image:
-    linear-gradient(to right, rgba(255,251,242,0.96) 0%, rgba(255,251,242,0.85) 45%, rgba(255,251,242,0.25) 100%),
-    url('../images/temple-mandala-bg.jpg');
-  background-repeat:repeat-y;
-  background-position:right top;
-  background-size:600px auto;
+  background:var(--cream);
   color:var(--maroon-text);
   font-family:'Mukta','Noto Sans Devanagari',sans-serif;
   font-size:17.5px;
@@ -228,62 +222,6 @@ img{max-width:100%;display:block;}
 .hero-scroll .dot{width:1px;height:30px;background:linear-gradient(var(--gold-light),transparent);animation:scrollDown 1.8s infinite;}
 @keyframes scrollDown{0%{opacity:0;transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0;transform:translateY(10px);}}
 
-/* ---------- Hero Sacred Multi-Layer Wave Divider ---------- */
-.hero-wave-divider{
-  position:absolute;
-  bottom:-1px;
-  left:0;
-  width:100%;
-  height:85px;
-  line-height:0;
-  pointer-events:none;
-  z-index:3;
-}
-@media (min-width:640px){
-  .hero-wave-divider{height:115px;}
-}
-@media (min-width:1024px){
-  .hero-wave-divider{height:135px;}
-}
-@media (min-width:1440px){
-  .hero-wave-divider{height:155px;}
-}
-.hero-wave-divider svg{
-  width:100%;
-  height:100%;
-  display:block;
-}
-.wave-aura{
-  animation:waveAuraFloat 7.5s ease-in-out infinite;
-  transform-origin:bottom;
-}
-.wave-saffron{
-  animation:waveSaffronFloat 5.8s ease-in-out infinite alternate;
-  transform-origin:bottom;
-}
-.wave-cream{
-  animation:waveCreamFloat 6.2s ease-in-out infinite alternate;
-  transform-origin:bottom;
-}
-@keyframes waveAuraFloat{
-  0%, 100%{transform:translateY(0) scaleY(1);opacity:.55;}
-  50%{transform:translateY(-5px) scaleY(1.05);opacity:.85;}
-}
-@keyframes waveSaffronFloat{
-  0%, 100%{transform:translateY(0) scaleY(1);opacity:.5;}
-  50%{transform:translateY(4px) scaleY(.95);opacity:.78;}
-}
-@keyframes waveCreamFloat{
-  0%, 100%{transform:translateY(0);opacity:.6;}
-  50%{transform:translateY(-3px);opacity:.85;}
-}
-@media (max-width:760px){
-  .hero-scroll{bottom:72px;}
-}
-@media (prefers-reduced-motion:reduce){
-  .wave-aura,.wave-saffron,.wave-cream{animation:none;}
-}
-
 /* ---------- Sections ---------- */
 section{padding:86px 0;}
 .section-head{text-align:center;max-width:720px;margin:0 auto 48px;}
@@ -295,15 +233,7 @@ section{padding:86px 0;}
 .bg-maroon .loc-card,.bg-maroon .light-card{color:var(--maroon-text);}
 .bg-maroon .loc-card h3,.bg-maroon .loc-card h4,.bg-maroon .light-card h3,.bg-maroon .light-card h4{color:var(--maroon);}
 .bg-maroon .loc-card p,.bg-maroon .light-card p{color:#4a3121;}
-.bg-ivory{
-  background-color:var(--ivory);
-  background-image:
-    linear-gradient(to right, rgba(255,251,242,0.96) 0%, rgba(255,251,242,0.85) 45%, rgba(255,251,242,0.22) 100%),
-    url('../images/temple-mandala-bg.jpg');
-  background-repeat:no-repeat;
-  background-position:right top;
-  background-size:620px auto;
-}
+.bg-ivory{background:var(--ivory);}
 
 /* reveal on scroll */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
@@ -883,12 +813,6 @@ footer a:hover{color:var(--gold-light);}
   html, body{
     overflow-x:hidden !important;
     width:100% !important;
-  }
-  body, .bg-ivory{
-    background-size:380px auto;
-    background-image:
-      linear-gradient(to right, rgba(255,251,242,0.95) 0%, rgba(255,251,242,0.84) 100%),
-      url('../images/temple-mandala-bg.jpg');
   }
   .container-wide{
     padding:0 16px !important;
