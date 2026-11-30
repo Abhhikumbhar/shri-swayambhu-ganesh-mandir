@@ -117,6 +117,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var devoteeNameEl = document.getElementById('devotee-name');
   var devoteePhoneEl = document.getElementById('devotee-phone');
   var devoteeCityEl = document.getElementById('devotee-city');
+  var poojaDateEl = document.getElementById('pooja-date');
+  var devoteeGotraEl = document.getElementById('devotee-gotra');
   var devoteeNoteEl = document.getElementById('devotee-note');
   var upiUtrEl = document.getElementById('upi-utr');
   var qrAmountDisplay = document.getElementById('qr-amount-display');
@@ -158,8 +160,15 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.addEventListener('click', function () {
         var seva = btn.getAttribute('data-seva');
         var amt = btn.getAttribute('data-amount');
-        if (seva) sevaTypeEl.value = seva;
-        if (amt) {
+        if (seva && sevaTypeEl) {
+          for (var i = 0; i < sevaTypeEl.options.length; i++) {
+            if (sevaTypeEl.options[i].value === seva || sevaTypeEl.options[i].text.indexOf(seva) !== -1) {
+              sevaTypeEl.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        if (amt && sevaAmountEl) {
           sevaAmountEl.value = amt;
           syncChipActive(amt);
         }
@@ -175,9 +184,11 @@ document.addEventListener('DOMContentLoaded', function () {
     generatePavtiBtn.addEventListener('click', function () {
       var name = (devoteeNameEl.value || '').trim();
       var phone = (devoteePhoneEl.value || '').trim().replace(/\D/g, '');
-      var city = (devoteeCityEl.value || '').trim() || 'नमूद नाही';
+      var city = (devoteeCityEl.value || '').trim() || 'कवलापूर';
+      var poojaDate = (poojaDateEl && poojaDateEl.value) ? poojaDateEl.value : '';
+      var gotra = (devoteeGotraEl && devoteeGotraEl.value) ? devoteeGotraEl.value.trim() : '';
       var note = (devoteeNoteEl.value || '').trim();
-      var seva = sevaTypeEl.value;
+      var seva = sevaTypeEl ? sevaTypeEl.value : 'देणगी (दान)';
       var amt = parseInt(sevaAmountEl.value, 10);
       var utr = (upiUtrEl.value || '').trim();
 
@@ -218,6 +229,24 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('p-utr').textContent = utr;
       document.getElementById('p-amount').textContent = '₹ ' + amt + '/-';
 
+      var pPoojaDateRow = document.getElementById('p-pooja-date-row');
+      var pPoojaDateVal = document.getElementById('p-pooja-date');
+      if (poojaDate && pPoojaDateRow && pPoojaDateVal) {
+        pPoojaDateVal.textContent = poojaDate;
+        pPoojaDateRow.style.display = '';
+      } else if (pPoojaDateRow) {
+        pPoojaDateRow.style.display = 'none';
+      }
+
+      var pGotraRow = document.getElementById('p-gotra-row');
+      var pGotraVal = document.getElementById('p-gotra');
+      if (gotra && pGotraRow && pGotraVal) {
+        pGotraVal.textContent = gotra;
+        pGotraRow.style.display = '';
+      } else if (pGotraRow) {
+        pGotraRow.style.display = 'none';
+      }
+
       var noteRow = document.getElementById('p-note-row');
       if (note) {
         document.getElementById('p-note').textContent = note;
@@ -237,7 +266,9 @@ document.addEventListener('DOMContentLoaded', function () {
         'मोबाईल: +91 ' + phone + '\n' +
         'गाव/शहर: ' + city + '\n' +
         'सेवा: ' + seva + '\n' +
-        (note ? 'संकल्प: ' + note + '\n' : '') +
+        (poojaDate ? 'पूजेची तारीख: ' + poojaDate + '\n' : '') +
+        (gotra ? 'गोत्र/रास: ' + gotra + '\n' : '') +
+        (note ? 'संकल्प/प्रार्थना: ' + note + '\n' : '') +
         'रक्कम: ₹' + amt + '/-\n' +
         'UPI UTR क्र.: ' + utr + '\n' +
         '----------------------------------\n' +
@@ -262,10 +293,148 @@ document.addEventListener('DOMContentLoaded', function () {
       pavtiResult.hidden = true;
       upiUtrEl.value = '';
       devoteeNoteEl.value = '';
+      if (poojaDateEl) poojaDateEl.value = '';
+      if (devoteeGotraEl) devoteeGotraEl.value = '';
       var portal = document.getElementById('seva-payment-box');
       if (portal) portal.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
+
+  /* =========================================================
+     थेट दर्शन व आजचे रूप परस्परसंवाद (Live Darshan Interactions)
+     ========================================================= */
+  // 1. Temple Bell Audio Synthesis (Web Audio API)
+  var bellBtn = document.getElementById('bell-chime-btn');
+  if (bellBtn) {
+    bellBtn.addEventListener('click', function () {
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        var ctx = new AudioCtx();
+        var now = ctx.currentTime;
+        var freqs = [528, 1056, 1584, 2112, 2640];
+        var gains = [0.42, 0.22, 0.14, 0.07, 0.03];
+
+        freqs.forEach(function (f, i) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(gains[i], now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (3.4 - i * 0.4));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 3.6);
+        });
+
+        bellBtn.style.transform = 'scale(0.92)';
+        setTimeout(function () { bellBtn.style.transform = ''; }, 200);
+      } catch (err) {
+        console.log('Bell audio note:', err);
+      }
+    });
+  }
+
+  // 2. Flower Shower (पुष्प अर्पण)
+  var flowerBtn = document.getElementById('flower-shower-btn');
+  var darshanStage = document.getElementById('darshan-stage');
+  if (flowerBtn && darshanStage) {
+    flowerBtn.addEventListener('click', function () {
+      var flowers = ['🌺', '🌸', '🌼', '🏵️', '💐', '🌹'];
+      for (var i = 0; i < 22; i++) {
+        (function (idx) {
+          setTimeout(function () {
+            var petal = document.createElement('span');
+            petal.className = 'flower-particle';
+            petal.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+            petal.style.left = (Math.random() * 88 + 6) + '%';
+            petal.style.fontSize = (Math.random() * 1.2 + 1.2) + 'rem';
+            petal.style.animationDuration = (Math.random() * 1.4 + 1.8) + 's';
+            darshanStage.appendChild(petal);
+            setTimeout(function () {
+              if (petal.parentNode) petal.parentNode.removeChild(petal);
+            }, 3200);
+          }, idx * 75);
+        })(i);
+      }
+    });
+  }
+
+  // 3. Toggle Darshan / Alankar Photo
+  var togglePhotoBtn = document.getElementById('toggle-darshan-photo-btn');
+  var darshanMainImg = document.getElementById('darshan-main-img');
+  var darshanPhotos = [
+    'images/hero-idol-grand.jpg',
+    'images/idol-mukut-01.jpg',
+    'images/idol-flower-wall.jpg',
+    'images/idol-prasad-01.jpg',
+    'images/idol.jpg'
+  ];
+  var currentPhotoIdx = 0;
+  if (togglePhotoBtn && darshanMainImg) {
+    togglePhotoBtn.addEventListener('click', function () {
+      currentPhotoIdx = (currentPhotoIdx + 1) % darshanPhotos.length;
+      darshanMainImg.style.opacity = '0.35';
+      setTimeout(function () {
+        darshanMainImg.src = darshanPhotos[currentPhotoIdx];
+        darshanMainImg.style.opacity = '1';
+      }, 200);
+    });
+  }
+
+  // 4. Set Today's Date in Live Darshan
+  var darshanDateEl = document.getElementById('darshan-current-date');
+  if (darshanDateEl) {
+    var today = new Date();
+    var days = ['रविवार', 'सोमवार', 'मंगळवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+    var months = ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'];
+    darshanDateEl.textContent = '📅 ' + days[today.getDay()] + ', ' + today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear() + ' (आजचे दर्शन)';
+  }
+
+  // 5. Highlight Current Aarti according to local time
+  var aartiItems = document.querySelectorAll('.aarti-timeline .aarti-time-item');
+  if (aartiItems.length) {
+    var curHour = new Date().getHours();
+    var curAartiIdx = 0;
+    if (curHour >= 5 && curHour < 8) curAartiIdx = 0; // Kakad Aarti
+    else if (curHour >= 8 && curHour < 12) curAartiIdx = 1; // Mahapooja
+    else if (curHour >= 12 && curHour < 16) curAartiIdx = 2; // Naivedya
+    else if (curHour >= 16 && curHour < 21) curAartiIdx = 3; // Sandhya Aarti
+    else curAartiIdx = 4; // Shej Aarti
+    aartiItems.forEach(function (item, idx) {
+      item.classList.toggle('active-now', idx === curAartiIdx);
+    });
+  }
+
+  // 6. Sankashti Calendar "अभिषेक नोंदवा" buttons
+  document.querySelectorAll('.sankashti-book-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dateName = btn.getAttribute('data-date');
+      var sevaName = btn.getAttribute('data-seva');
+      var amt = btn.getAttribute('data-amt');
+
+      if (sevaTypeEl) {
+        for (var i = 0; i < sevaTypeEl.options.length; i++) {
+          if (sevaTypeEl.options[i].value === sevaName || sevaTypeEl.options[i].text.indexOf(sevaName) !== -1) {
+            sevaTypeEl.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      if (sevaAmountEl && amt) {
+        sevaAmountEl.value = amt;
+        syncChipActive(amt);
+        renderUpiQr();
+      }
+      if (devoteeNoteEl && dateName) {
+        devoteeNoteEl.value = dateName + ' निमित्त विशेष महाअभिषेक संकल्प';
+      }
+
+      var portal = document.getElementById('seva-payment-box');
+      if (portal) portal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 
   /* Gallery filter tabs (Masonry + Show More) */
   var galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));

@@ -22,7 +22,7 @@
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Tiro+Devanagari+Marathi:ital,wght@0,400;1,400&family=Yatra+One&display=swap" rel="stylesheet">
 
 <!-- Bootstrap grid utilities (used sparingly alongside custom CSS) -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
@@ -80,10 +80,12 @@
     <button class="nav-toggle" aria-label="मेनू उघडा">☰</button>
     <nav class="nav-links">
       <a href="#home">मुख्यपृष्ठ</a>
+      <a href="#live-darshan" class="nav-live-link"><span class="nav-live-dot"></span> थेट दर्शन</a>
       <a href="#about">मंदिराबद्दल</a>
-      <a href="#gallery">गॅलरी</a>
       <a href="#pooja">पूजा व आरती</a>
-      <a href="#festivals">उत्सव</a>
+      <a href="#sankashti-cal">संकष्टी कॅलेंडर</a>
+      <a href="#gallery">गॅलरी</a>
+      <a href="#seva-payment-box" class="nav-cta">🧾 ऑनलाईन सेवा व देणगी</a>
       <a href="#contact">संपर्क</a>
     </nav>
   </div>
@@ -105,12 +107,109 @@
     <h1 class="hero-title">श्री क्षेत्र <span>स्वयंभू गणेश मंदिर</span><br>किसानपूर–कवलापूर (रसुलवाडी)</h1>
     <p class="hero-sub">मानमोडी फाटा, तासगाव–मिरज रोड, कवलापूर, ता. मिरज, जि. सांगली. नैसर्गिकरित्या प्रकट झालेल्या स्वयंभू गणरायाचे जागृत व नवसाला पावणारे देवस्थान — जेथे श्रद्धेने येणाऱ्या प्रत्येक भाविकाला मनःशांती लाभते.</p>
     <div class="hero-actions">
-      <a href="#seva-payment-box" class="btn btn-gold">🧾 ऑनलाईन सेवा व पावती</a>
-      <a href="#gallery" class="btn btn-saffron">🙏 ऑनलाईन दर्शन</a>
-      <a href="https://maps.app.goo.gl/ytMsvLttkMXsAq1DA?g_st=iwb" target="_blank" rel="noopener" class="btn btn-outline">📍 Google Maps वर पहा</a>
+      <a href="#live-darshan" class="btn btn-saffron">🪔 थेट दर्शन व आजचे रूप</a>
+      <a href="#seva-payment-box" class="btn btn-gold">🧾 ऑनलाईन अभिषेक व देणगी</a>
+      <a href="https://maps.app.goo.gl/ytMsvLttkMXsAq1DA?g_st=iwb" target="_blank" rel="noopener" class="btn btn-outline">📍 Google Maps दिशादर्शन</a>
     </div>
   </div>
   <div class="hero-scroll">खाली स्क्रोल करा<span class="dot"></span></div>
+</section>
+
+<div class="garland"></div>
+
+<!-- ================= LIVE DARSHAN & AAJCHE ROOP ================= -->
+<section id="live-darshan" class="live-darshan-section">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="color:var(--gold-light);">थेट दर्शन व आजचे रूप</div>
+      <h2 style="color:var(--gold-light);">श्री गणरायाचे थेट दर्शन व दैनंदिन विधी</h2>
+      <p style="color:#eedbb2;">देश-विदेशातील सर्व भाविकांसाठी गर्भगृहातील स्वयंभू गणरायाचे मंगलमय दर्शन व दैनंदिन आरती क्रम.</p>
+    </div>
+
+    <div class="darshan-grid reveal">
+      <!-- Left: Interactive Darshan Player / Showcase -->
+      <div class="darshan-player-card">
+        <div class="darshan-topbar">
+          <span class="live-pill"><span class="live-dot"></span> थेट दर्शन (Live Streaming & Alankar)</span>
+          <span class="darshan-date" id="darshan-current-date">📅 आजचे मंगल दर्शन</span>
+        </div>
+        
+        <div class="darshan-stage" id="darshan-stage">
+          <img src="images/hero-idol-grand.jpg" alt="श्री स्वयंभू गणेश आजचे मंगल रूप" class="darshan-img" id="darshan-main-img">
+          <div class="darshan-glow-overlay"></div>
+          <div class="darshan-caption">
+            ॥ श्री क्षेत्र स्वयंभू गणराज — किसानपूर (रसुलवाडी), कवलापूर ॥
+          </div>
+        </div>
+
+        <div class="darshan-actions-bar">
+          <button type="button" class="btn-darshan-act" id="bell-chime-btn" title="मंदिराची घंटा वाजवा">
+            🔔 <span>घंटा नाद करा</span>
+          </button>
+          <button type="button" class="btn-darshan-act" id="flower-shower-btn" title="बाप्पा चरणी फुले अर्पण करा">
+            🌺 <span>पुष्प अर्पण करा</span>
+          </button>
+          <button type="button" class="btn-darshan-act" id="toggle-darshan-photo-btn" title="दुसरे रूप पहा">
+            🔄 <span>अलंकार दर्शन बदला</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Live Aarti & Timetable Card -->
+      <div class="darshan-info-card">
+        <div class="darshan-card-head">
+          <span class="om-gold">ॐ</span>
+          <div>
+            <h3>दैनंदिन आरती व दर्शन वेळापत्रक</h3>
+            <p>गर्भगृहातील नित्य विधी व दर्शनाची निश्चित वेळ</p>
+          </div>
+        </div>
+
+        <div class="aarti-timeline">
+          <div class="aarti-time-item">
+            <div class="a-time">पहाटे ५:३०</div>
+            <div class="a-desc">
+              <strong>काकड आरती</strong>
+              <span>मंदिर उघडणे व पहाटेची प्रथम मंगल आरती</span>
+            </div>
+          </div>
+          <div class="aarti-time-item active-now">
+            <div class="a-time">सकाळी ८:००</div>
+            <div class="a-desc">
+              <strong>महापूजा व जलाभिषेक</strong>
+              <span>श्री गणरायाची पंचामृत पूजा व महाअलंकार</span>
+            </div>
+          </div>
+          <div class="aarti-time-item">
+            <div class="a-time">दुपारी १२:००</div>
+            <div class="a-desc">
+              <strong>दुपारचा नैवेद्य व आरती</strong>
+              <span>श्रींच्या चरणी नैवेद्य समर्पण विधी</span>
+            </div>
+          </div>
+          <div class="aarti-time-item">
+            <div class="a-time">संध्या. ७:३०</div>
+            <div class="a-desc">
+              <strong>सायं आरती व दीपदर्शन</strong>
+              <span>संध्याकाळची मुख्य आरती व मंत्रपुष्पांजली</span>
+            </div>
+          </div>
+          <div class="aarti-time-item">
+            <div class="a-time">रात्री ९:३०</div>
+            <div class="a-desc">
+              <strong>शेजारती</strong>
+              <span>दिवसाची अंतिम आरती व मंदिर शयन विधी</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="darshan-quick-cta">
+          <a href="#seva-payment-box" class="btn btn-gold w-100">🧾 अभिषेक ऑनलाईन बुक करा</a>
+          <a href="https://wa.me/919850888184?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6!%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A4%82%E0%A4%AD%E0%A5%82%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%20%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%E0%A4%B5%20%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A5%87%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%B2%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener" class="btn btn-saffron w-100">💬 WhatsApp वर बोला</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <div class="garland"></div>
@@ -451,18 +550,18 @@
     <div class="section-head reveal">
       <div class="eyebrow">नित्योपचार</div>
       <h2>दैनंदिन पूजा-अर्चा क्रम</h2>
-      <p>मंदिरात दररोज होणाऱ्या पूजा व आरतीचा साधारण क्रम खालीलप्रमाणे आहे. निश्चित वेळापत्रकासाठी कृपया मंदिर कार्यालयाशी संपर्क साधावा.</p>
+      <p>मंदिरात दररोज होणाऱ्या पूजा व आरतीचा निश्चित क्रम खालीलप्रमाणे आहे. संकष्टी व उत्सवाच्या दिवशी वेळेत आवश्यकतेनुसार बदल केला जातो.</p>
     </div>
     <div class="table-wrap reveal">
       <table class="pooja-table">
-        <thead><tr><th>क्रम</th><th>पूजाविधी</th><th>तपशील</th></tr></thead>
+        <thead><tr><th>वेळ</th><th>पूजाविधी</th><th>तपशील</th></tr></thead>
         <tbody>
-          <tr><td class="time">०१</td><td>काकड आरती</td><td>पहाटेची प्रथम आरती, मंदिर उघडल्यानंतर</td></tr>
-          <tr><td class="time">०२</td><td>महापूजा</td><td>श्री गणरायाची विधिवत सकाळची महापूजा</td></tr>
-          <tr><td class="time">०३</td><td>अभिषेक</td><td>पंचामृत व जलाभिषेक विधी</td></tr>
-          <tr><td class="time">०४</td><td>अथर्वशीर्ष पठण</td><td>दुपारच्या सत्रात पठण व नामस्मरण</td></tr>
-          <tr><td class="time">०५</td><td>संध्या आरती</td><td>सूर्यास्तानंतर होणारी सायंकालीन आरती</td></tr>
-          <tr><td class="time">०६</td><td>शेज आरती</td><td>मंदिर बंद होण्यापूर्वीची अंतिम आरती</td></tr>
+          <tr><td class="time">पहाटे ०५:३० वा.</td><td><strong>काकड आरती</strong></td><td>पहाटेची प्रथम मंगल आरती, मंदिर उघडल्यानंतर</td></tr>
+          <tr><td class="time">सकाळी ०८:०० वा.</td><td><strong>महापूजा व अभिषेक</strong></td><td>श्री स्वयंभू गणरायाची विधिवत पंचामृत महापूजा व महाअलंकार</td></tr>
+          <tr><td class="time">दुपारी १२:०० वा.</td><td><strong>दुपारचा महानैवेद्य व आरती</strong></td><td>श्रींच्या चरणी महानैवेद्य समर्पण व दुपारची आरती</td></tr>
+          <tr><td class="time">सायंकाळी ०४:०० वा.</td><td><strong>अथर्वशीर्ष पठण</strong></td><td>दुपारच्या सत्रात सामूहिक अथर्वशीर्ष पठण व नामस्मरण</td></tr>
+          <tr><td class="time">सायंकाळी ०७:३० वा.</td><td><strong>सायं आरती व दीपदर्शन</strong></td><td>सूर्यास्तानंतर होणारी सायंकालीन मुख्य मंगल आरती</td></tr>
+          <tr><td class="time">रात्री ०९:३० वा.</td><td><strong>शेजारती</strong></td><td>मंदिर बंद होण्यापूर्वीची दिवसाची अंतिम शयन आरती</td></tr>
         </tbody>
       </table>
     </div>
@@ -539,6 +638,114 @@
         <p>प्रमुख उत्सवांच्या निमित्ताने भाविकांसाठी महाप्रसादाचे आयोजन केले जाते.</p>
       </div>
     </div>
+
+    <!-- Sankashti & Angaraki Calendar (Sangli / Miraj Moonrise) -->
+    <div id="sankashti-cal" class="sankashti-box reveal">
+      <div class="sankashti-box-head">
+        <div>
+          <h3>📅 वार्षिक संकष्टी व अंगारकी चतुर्थी दिनदर्शिका</h3>
+          <p>सांगली व मिरज परिसरातील संकष्टी चतुर्थीच्या तारखा व अचूक चंद्रोदय वेळापत्रक</p>
+        </div>
+        <div>
+          <span class="sankashti-badge angaraki">🔴 अंगारकी संकष्टी विशेष</span>
+          <span class="sankashti-badge special">✨ महापर्व</span>
+        </div>
+      </div>
+
+      <div class="sankashti-table-responsive">
+        <table class="sankashti-table">
+          <thead>
+            <tr>
+              <th>मासिक संकष्टी</th>
+              <th>वार व तिथी</th>
+              <th>सांगली/मिरज चंद्रोदय वेळ</th>
+              <th>पर्व / वैशिष्ट्य</th>
+              <th>ई-सेवा कृती</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>माघ संकष्टी</strong></td>
+              <td>शुक्रवार</td>
+              <td>रात्री ०९:४८ वा.</td>
+              <td><span class="sankashti-badge special">✨ माघी गणेश जयंती महोत्सव</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="माघ संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr>
+              <td><strong>फाल्गुन संकष्टी</strong></td>
+              <td>रविवार</td>
+              <td>रात्री ०९:३० वा.</td>
+              <td><span class="sankashti-badge regular">द्विजप्रिय संकष्टी</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="फाल्गुन संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr>
+              <td><strong>चैत्र संकष्टी</strong></td>
+              <td>मंगळवार</td>
+              <td>रात्री ०९:१५ वा.</td>
+              <td><span class="sankashti-badge angaraki">🔴 अंगारकी संकष्टी महापर्व</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="चैत्र संकष्टी (अंगारकी)" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr>
+              <td><strong>वैशाख संकष्टी</strong></td>
+              <td>बुधवार</td>
+              <td>रात्री १०:०५ वा.</td>
+              <td><span class="sankashti-badge regular">एकदंत संकष्टी</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="वैशाख संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr>
+              <td><strong>ज्येष्ठ संकष्टी</strong></td>
+              <td>शुक्रवार</td>
+              <td>रात्री १०:२८ वा.</td>
+              <td><span class="sankashti-badge regular">कृष्णपिंगाक्ष संकष्टी</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="ज्येष्ठ संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr>
+              <td><strong>आषाढ संकष्टी</strong></td>
+              <td>शनिवार</td>
+              <td>रात्री १०:१२ वा.</td>
+              <td><span class="sankashti-badge regular">गजानन संकष्टी</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="आषाढ संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>श्रावण संकष्टी</strong></td>
+              <td>सोमवार</td>
+              <td>रात्री ०९:२२ वा.</td>
+              <td><span class="sankashti-badge special">पवित्र श्रावण मास संकष्टी</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="श्रावण संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>भाद्रपद संकष्टी</strong></td>
+              <td>बुधवार</td>
+              <td>रात्री ०८:४६ वा.</td>
+              <td><span class="sankashti-badge special">🎊 गणेशोत्सव विशेष संकष्टी</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="भाद्रपद संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr>
+              <td><strong>आश्विन संकष्टी</strong></td>
+              <td>मंगळवार</td>
+              <td>रात्री ०८:१६ वा.</td>
+              <td><span class="sankashti-badge angaraki">🔴 अंगारकी संकष्टी महापर्व</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="आश्विन संकष्टी (अंगारकी)" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr>
+              <td><strong>कार्तिक संकष्टी</strong></td>
+              <td>शुक्रवार</td>
+              <td>रात्री ०८:३५ वा.</td>
+              <td><span class="sankashti-badge regular">गणाधिप संकष्टी</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="कार्तिक संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+            <tr>
+              <td><strong>मार्गशीर्ष संकष्टी</strong></td>
+              <td>शनिवार</td>
+              <td>रात्री ०९:०८ वा.</td>
+              <td><span class="sankashti-badge regular">अखुरथ संकष्टी</span></td>
+              <td><button type="button" class="sankashti-book-btn" data-date="मार्गशीर्ष संकष्टी" data-seva="विशेष संकष्टी महाअभिषेक" data-amt="501">अभिषेक नोंदवा</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem;color:#7a5a3f;margin:14px 0 0;text-align:right;">* सांगली-मिरज अक्षांशानुसार चंद्रोदय वेळेत स्थानिक वातावरणाने २-३ मिनिटांचा फरक असू शकतो.</p>
+    </div>
   </div>
 </section>
 
@@ -553,44 +760,68 @@
       <p>खालीलपैकी कोणतीही सेवा निवडा, UPI QR कोड स्कॅन करून देणगी अर्पण करा आणि लगेच तुमची अधिकृत <strong>ऑनलाईन पावती (Digital Pavti)</strong> मिळवा.</p>
     </div>
     <div class="row gy-4 reveal">
-      <div class="col-md-4 col-sm-6">
-        <div class="light-card h-100">
-          <div class="icon">💰</div>
-          <h3>देणगी (दान)</h3>
-          <p>मंदिर विकास व नित्य पूजेसाठी ऐच्छिक देणगी अर्पण करता येते.</p>
-          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="देणगी (दान)" data-amount="101">सेवा निवडा (₹१०१+)</button>
-        </div>
-      </div>
-      <div class="col-md-4 col-sm-6">
+      <div class="col-md-3 col-sm-6">
         <div class="light-card h-100">
           <div class="icon">🕉️</div>
-          <h3>अभिषेक बुकिंग</h3>
-          <p>श्री गणरायाच्या नावे विशेष अभिषेक सेवा नोंदवता येते.</p>
-          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="अभिषेक बुकिंग" data-amount="251">सेवा निवडा (₹२५१)</button>
+          <h3>नित्य अभिषेक</h3>
+          <p>श्री गणरायाच्या चरणी पंचामृत अभिषेक व नित्य नामस्मरण.</p>
+          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="श्री स्वयंभू नित्य अभिषेक" data-amount="101">सेवा निवडा (₹१०१)</button>
         </div>
       </div>
-      <div class="col-md-4 col-sm-6">
+      <div class="col-md-3 col-sm-6">
+        <div class="light-card h-100">
+          <div class="icon">🌙</div>
+          <h3>संकष्टी महाअभिषेक</h3>
+          <p>मासिक संकष्टी वा अंगारकीला यजमानाच्या नावे विशेष महाअभिषेक.</p>
+          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="विशेष संकष्टी महाअभिषेक" data-amount="501">सेवा निवडा (₹५०१)</button>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
         <div class="light-card h-100">
           <div class="icon">🪷</div>
-          <h3>महापूजा</h3>
-          <p>वैयक्तिक अथवा कौटुंबिक इच्छापूर्तीसाठी महापूजा सेवा उपलब्ध.</p>
-          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="महापूजा" data-amount="501">सेवा निवडा (₹५०१)</button>
+          <h3>श्री गणेश महापूजा</h3>
+          <p>वैयक्तिक अथवा कौटुंबिक सौख्य व इच्छापूर्तीसाठी षोडशोपचार पूजा.</p>
+          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="श्री गणेश महापूजा" data-amount="501">सेवा निवडा (₹५०१)</button>
         </div>
       </div>
-      <div class="col-md-4 col-sm-6">
+      <div class="col-md-3 col-sm-6">
+        <div class="light-card h-100">
+          <div class="icon">🌿</div>
+          <h3>सहस्रावर्तन पूजा</h3>
+          <p>१००० दुर्वांकुर अर्पण व विधिवत अथर्वशीर्ष आवर्तन संकल्प.</p>
+          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="सहस्रावर्तन पूजा व दुर्वांकुर अर्पण" data-amount="1100">सेवा निवडा (₹१,१००)</button>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="light-card h-100">
+          <div class="icon">✨</div>
+          <h3>सत्यविनायक महापूजा</h3>
+          <p>विशेष कार्यसिद्धी व नवस पूर्तीसाठी सत्यविनायक व्रत विधी.</p>
+          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="सत्यविनायक महापूजा" data-amount="2100">सेवा निवडा (₹२,१००)</button>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
         <div class="light-card h-100">
           <div class="icon">🍚</div>
-          <h3>अन्नदान</h3>
-          <p>भाविकांसाठी अन्नदान सेवेत सहभागी होण्याची संधी.</p>
-          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="अन्नदान" data-amount="1100">सेवा निवडा (₹११००)</button>
+          <h3>अन्नदान सेवा</h3>
+          <p>भाविकांसाठी अखंड अन्नछत्र व प्रसाद वाटप सेवेत सहभाग.</p>
+          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="अन्नदान / महाप्रसाद सेवा" data-amount="1100">सेवा निवडा (₹१,१००)</button>
         </div>
       </div>
-      <div class="col-md-4 col-sm-6">
+      <div class="col-md-3 col-sm-6">
         <div class="light-card h-100">
-          <div class="icon">🍬</div>
-          <h3>प्रसाद सेवा</h3>
-          <p>दर्शनार्थींसाठी प्रसाद वितरण सेवेस हातभार लावता येतो.</p>
-          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="प्रसाद सेवा" data-amount="151">सेवा निवडा (₹१५१)</button>
+          <div class="icon">🏛️</div>
+          <h3>मंदिर बांधकाम निधी</h3>
+          <p>भव्य दगडी मंदिर जीर्णोद्धार व सुशोभीकरणासाठी पवित्र योगदान.</p>
+          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="मंदिर बांधकाम व जीर्णोद्धार निधी" data-amount="501">निधी द्या (₹५०१+)</button>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="light-card h-100">
+          <div class="icon">💰</div>
+          <h3>सामान्य देणगी</h3>
+          <p>मंदिर व्यवस्थापन, दिवाबत्ती व नित्य सेवेसाठी ऐच्छिक दान.</p>
+          <button type="button" class="btn btn-saffron select-seva-btn" data-seva="देणगी (दान)" data-amount="101">दान अर्पण करा (₹१०१+)</button>
         </div>
       </div>
     </div>
@@ -600,33 +831,48 @@
       <div class="seva-portal-grid">
         <!-- Left: Devotee Form -->
         <form id="seva-form" class="seva-form" novalidate>
-          <h3>१. भाविक व सेवेचा तपशील</h3>
+          <h3>१. भाविक, संकल्प व पूजेचा तपशील</h3>
           <div class="form-group">
-            <label for="seva-type">सेवेचा प्रकार *</label>
+            <label for="seva-type">सेवेचा / पूजेचा प्रकार *</label>
             <select id="seva-type" required>
-              <option value="देणगी (दान)">देणगी (दान)</option>
-              <option value="अभिषेक बुकिंग">अभिषेक बुकिंग</option>
-              <option value="महापूजा">महापूजा</option>
-              <option value="अन्नदान">अन्नदान</option>
-              <option value="प्रसाद सेवा">प्रसाद सेवा</option>
+              <option value="श्री स्वयंभू नित्य अभिषेक">श्री स्वयंभू नित्य अभिषेक (₹१०१)</option>
+              <option value="विशेष संकष्टी महाअभिषेक">विशेष संकष्टी महाअभिषेक (₹५०१)</option>
+              <option value="श्री गणेश महापूजा">श्री गणेश महापूजा (₹५०१)</option>
+              <option value="सहस्रावर्तन पूजा व दुर्वांकुर अर्पण">सहस्रावर्तन पूजा व दुर्वांकुर अर्पण (₹१,१००)</option>
+              <option value="सत्यविनायक महापूजा">सत्यविनायक महापूजा (₹२,१००)</option>
+              <option value="अन्नदान / महाप्रसाद सेवा">अन्नदान / महाप्रसाद सेवा (₹५०१+)</option>
+              <option value="मंदिर बांधकाम व जीर्णोद्धार निधी">मंदिर बांधकाम व जीर्णोद्धार निधी (₹५०१+)</option>
+              <option value="देणगी (दान)">सामान्य देणगी (दान) (₹१०१+)</option>
             </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="pooja-date">पूजेची / दर्शनाची तारीख (ऐच्छिक)</label>
+              <input type="date" id="pooja-date">
+            </div>
+            <div class="form-group">
+              <label for="devotee-gotra">गोत्र / नक्षत्र / रास (ऐच्छिक)</label>
+              <input type="text" id="devotee-gotra" placeholder="उदा. कश्यप / माहित नाही">
+            </div>
           </div>
 
           <div class="form-group">
             <label for="seva-amount">रक्कम (₹) *</label>
             <div class="amount-chips">
-              <button type="button" class="amt-chip" data-amt="101">₹१०१</button>
+              <button type="button" class="amt-chip active" data-amt="101">₹१०१</button>
               <button type="button" class="amt-chip" data-amt="251">₹२५१</button>
               <button type="button" class="amt-chip" data-amt="501">₹५०१</button>
               <button type="button" class="amt-chip" data-amt="1100">₹११००</button>
               <button type="button" class="amt-chip" data-amt="2100">₹२१००</button>
+              <button type="button" class="amt-chip" data-amt="5000">₹५०००</button>
             </div>
             <input type="number" id="seva-amount" min="1" step="1" value="101" placeholder="रक्कम टाका (उदा. 501)" required>
           </div>
 
           <div class="form-group">
-            <label for="devotee-name">भाविकाचे पूर्ण नाव *</label>
-            <input type="text" id="devotee-name" placeholder="उदा. श्री. गणेश पाटील" required>
+            <label for="devotee-name">भाविकाचे पूर्ण नाव (यजमान) *</label>
+            <input type="text" id="devotee-name" placeholder="उदा. श्री. गणेश रामचंद्र पाटील" required>
           </div>
 
           <div class="form-row-2">
@@ -635,14 +881,14 @@
               <input type="tel" id="devotee-phone" maxlength="10" pattern="[0-9]{10}" placeholder="१० अंकी नंबर" required>
             </div>
             <div class="form-group">
-              <label for="devotee-city">गाव / शहर</label>
-              <input type="text" id="devotee-city" placeholder="उदा. कवलापूर / सांगली">
+              <label for="devotee-city">गाव / शहर *</label>
+              <input type="text" id="devotee-city" placeholder="उदा. कवलापूर / सांगली / मिरज" required>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="devotee-note">संकल्प / गोत्र / विशेष सूचना (ऐच्छिक)</label>
-            <input type="text" id="devotee-note" placeholder="उदा. कुटुंब कल्याणासाठी">
+            <label for="devotee-note">संकल्प / कारण / विशेष प्रार्थना (ऐच्छिक)</label>
+            <input type="text" id="devotee-note" placeholder="उदा. वाढदिवसानिमित्त / कुटुंब आरोग्य व कल्याण">
           </div>
         </form>
 
@@ -759,6 +1005,14 @@
               <div class="pavti-field">
                 <span class="pavti-label">सेवेचा प्रकार</span>
                 <strong class="pavti-val" id="p-seva"></strong>
+              </div>
+              <div class="pavti-field" id="p-pooja-date-row" style="display:none;">
+                <span class="pavti-label">पूजेची तारीख</span>
+                <strong class="pavti-val" id="p-pooja-date"></strong>
+              </div>
+              <div class="pavti-field" id="p-gotra-row" style="display:none;">
+                <span class="pavti-label">गोत्र / नक्षत्र</span>
+                <strong class="pavti-val" id="p-gotra"></strong>
               </div>
               <div class="pavti-field" id="p-note-row">
                 <span class="pavti-label">संकल्प / सूचना</span>
@@ -992,22 +1246,22 @@
       <div class="contact-item">
         <div class="icon">✉️</div>
         <div>
-          <h4>ई-मेल</h4>
-          <p>अधिकृत ई-मेल सार्वजनिकरीत्या उपलब्ध नाही.<span class="notice-pill">Official information not available</span></p>
+          <h4>अधिकृत ई-मेल</h4>
+          <a class="val" href="mailto:swayambhuganeshkavalapur@gmail.com">swayambhuganeshkavalapur@gmail.com</a>
         </div>
       </div>
       <div class="contact-item">
         <div class="icon">🌐</div>
         <div>
           <h4>अधिकृत वेबसाईट</h4>
-          <p>स्वतंत्र अधिकृत वेबसाईट सध्या उपलब्ध नाही.<span class="notice-pill">Official information not available</span></p>
+          <a class="val" href="https://swayambhuganeshkavalapur.org/">swayambhuganeshkavalapur.org</a>
         </div>
       </div>
       <div class="contact-item">
         <div class="icon">🗺️</div>
         <div>
-          <h4>Google Maps</h4>
-          <a class="val" href="https://maps.app.goo.gl/ytMsvLttkMXsAq1DA?g_st=iwb" target="_blank" rel="noopener">नकाशावर पहा</a>
+          <h4>Google Maps नेव्हिगेशन</h4>
+          <a class="val" href="https://maps.app.goo.gl/ytMsvLttkMXsAq1DA?g_st=iwb" target="_blank" rel="noopener">नकाशावर दिशादर्शन मिळवा</a>
         </div>
       </div>
       <div class="contact-item">
@@ -1020,8 +1274,8 @@
       <div class="contact-item">
         <div class="icon">🕒</div>
         <div>
-          <h4>दर्शन वेळ</h4>
-          <p>निश्चित वेळापत्रकासाठी कृपया वरील क्रमांकावर संपर्क साधावा.</p>
+          <h4>दर्शन व कार्यालय वेळ</h4>
+          <p><strong>नित्य दर्शन:</strong> सकाळी ६:०० ते रात्री ९:००<br><strong>संकष्टी चतुर्थी:</strong> पहाटे ५:०० ते रात्री ११:००</p>
         </div>
       </div>
     </div>
@@ -1091,6 +1345,30 @@
     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35c1.47.8 3.12 1.22 4.88 1.22 5.52 0 9.99-4.47 9.99-9.99C22.02 6.47 17.55 2 12.03 2zm5.82 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
   </a>
 </div>
+
+<!-- Mobile Sticky Quick Action Bar -->
+<nav class="mobile-quick-bar" aria-label="त्वरित पर्याय">
+  <a href="#live-darshan" class="quick-btn">
+    <span class="q-icon">🪔</span>
+    <span class="q-text">थेट दर्शन</span>
+  </a>
+  <a href="#seva-payment-box" class="quick-btn">
+    <span class="q-icon">🧾</span>
+    <span class="q-text">ई-सेवा</span>
+  </a>
+  <a href="#sankashti-cal" class="quick-btn">
+    <span class="q-icon">📅</span>
+    <span class="q-text">संकष्टी</span>
+  </a>
+  <a href="https://wa.me/919850888184?text=%E0%A4%9C%E0%A4%AF%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6!%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AF%E0%A4%82%E0%A4%AD%E0%A5%82%20%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%20%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%20%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%E0%A4%B5%20%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A5%87%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%B2%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener" class="quick-btn">
+    <span class="q-icon">💬</span>
+    <span class="q-text">WhatsApp</span>
+  </a>
+  <a href="https://maps.app.goo.gl/ytMsvLttkMXsAq1DA?g_st=iwb" target="_blank" rel="noopener" class="quick-btn">
+    <span class="q-icon">🧭</span>
+    <span class="q-text">नकाशा</span>
+  </a>
+</nav>
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox">

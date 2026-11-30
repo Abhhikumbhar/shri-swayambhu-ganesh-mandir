@@ -39,20 +39,22 @@ body{
   margin:0;
   background:var(--cream);
   color:var(--maroon-text);
-  font-family:'Noto Sans Devanagari',sans-serif;
-  font-size:16.5px;
-  line-height:1.78;
+  font-family:'Mukta','Noto Sans Devanagari',sans-serif;
+  font-size:17.5px;
+  line-height:1.75;
   overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
 }
 h1,h2,h3,h4,.font-display{
-  font-family:'Noto Serif Devanagari','Tiro Devanagari Marathi',serif;
+  font-family:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
   color:var(--maroon);
   margin:0 0 .5rem;
   font-weight:700;
-  letter-spacing:0;
+  letter-spacing:.01em;
 }
 .hero-title{
-  font-family:'Noto Serif Devanagari','Tiro Devanagari Marathi',serif;
+  font-family:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
   font-style:normal;
   font-weight:700;
 }
@@ -999,6 +1001,458 @@ footer a:hover{color:var(--gold-light);}
 .reno-appeal h4{color:var(--gold-light);margin:0 0 4px;font-size:1.18rem;}
 .reno-appeal p{margin:0;font-size:.92rem;color:#e7d3af;}
 @media (max-width:920px){.reno-grid{grid-template-columns:1fr;}}
+
+/* =========================================================
+   १. थेट दर्शन व आजचे रूप (Live Darshan & Daily Alankar)
+   ========================================================= */
+.live-darshan-section{
+  padding:70px 0;
+  position:relative;
+  background:radial-gradient(circle at 50% 20%, rgba(88,44,22,.65) 0%, var(--maroon) 85%);
+  border-top:2px solid rgba(201,162,39,.35);
+  border-bottom:2px solid rgba(201,162,39,.35);
+}
+.nav-live-link{
+  display:inline-flex !important;
+  align-items:center;
+  gap:7px;
+  color:var(--gold-light) !important;
+  font-weight:700 !important;
+}
+.nav-live-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:#ff3333;
+  display:inline-block;
+  box-shadow:0 0 8px #ff3333;
+  animation:pulseDot 1.6s infinite ease-in-out;
+}
+@keyframes pulseDot{
+  0%,100%{transform:scale(1);opacity:1;box-shadow:0 0 6px #ff3333;}
+  50%{transform:scale(1.35);opacity:.6;box-shadow:0 0 14px #ff6666;}
+}
+
+.darshan-grid{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:36px;
+  align-items:stretch;
+}
+
+/* Darshan Player Card */
+.darshan-player-card{
+  background:linear-gradient(145deg, rgba(64,32,15,.88), rgba(43,20,12,.96));
+  border:2px solid var(--gold);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 24px 50px -15px rgba(0,0,0,.7), inset 0 0 0 1px rgba(233,199,102,.25);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.darshan-topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(215,38,56,.2);
+  border:1px solid rgba(255,51,51,.6);
+  color:#ff9999;
+  font-size:.85rem;
+  font-weight:700;
+  padding:4px 12px;
+  border-radius:30px;
+  letter-spacing:.02em;
+}
+.live-pill .live-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#ff3333;
+  box-shadow:0 0 6px #ff3333;
+  animation:pulseDot 1.4s infinite;
+}
+.darshan-date{
+  font-size:.86rem;
+  color:var(--gold-light);
+  font-family:'Mukta',sans-serif;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* Darshan Stage */
+.darshan-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:4 / 3;
+  max-height:460px;
+  border-radius:14px;
+  overflow:hidden;
+  border:2.5px solid var(--gold);
+  box-shadow:inset 0 0 30px rgba(0,0,0,.8);
+  background:#140804;
+}
+.darshan-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 30%;
+  transition:transform .6s cubic-bezier(.25,.8,.25,1), filter .5s ease;
+}
+.darshan-stage:hover .darshan-img{
+  transform:scale(1.03);
+}
+.darshan-glow-overlay{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 40%, transparent 45%, rgba(20,8,4,.75) 100%);
+  border-radius:12px;
+}
+.darshan-caption{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  background:linear-gradient(0deg, rgba(20,8,4,.92) 0%, rgba(20,8,4,.6) 70%, transparent 100%);
+  color:var(--gold-light);
+  padding:18px 16px 12px;
+  text-align:center;
+  font-family:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
+  font-size:1.1rem;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+
+/* Darshan Actions */
+.darshan-actions-bar{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.btn-darshan-act{
+  background:rgba(255,255,255,.07);
+  border:1.5px solid var(--gold);
+  color:#f2e6cd;
+  padding:8px 16px;
+  border-radius:24px;
+  font-size:.9rem;
+  font-weight:600;
+  font-family:'Mukta',sans-serif;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all .2s ease;
+  user-select:none;
+}
+.btn-darshan-act:hover{
+  background:linear-gradient(135deg, var(--gold-light), var(--gold));
+  color:var(--maroon-text);
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(201,162,39,.35);
+}
+.btn-darshan-act:active{
+  transform:scale(.96);
+}
+
+/* Flower Shower Animation */
+.flower-particle{
+  position:absolute;
+  top:-20px;
+  z-index:15;
+  pointer-events:none;
+  font-size:1.4rem;
+  animation:flowerFall linear forwards;
+}
+@keyframes flowerFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  80%{opacity:1;}
+  100%{transform:translateY(480px) rotate(360deg);opacity:0;}
+}
+
+/* Darshan Info / Aarti Timetable Card */
+.darshan-info-card{
+  background:var(--ivory);
+  border-radius:20px;
+  padding:26px 28px;
+  border:2px solid rgba(201,162,39,.5);
+  box-shadow:var(--shadow);
+  color:var(--maroon-text);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.darshan-card-head{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-bottom:1.5px solid #ebd9b5;
+  padding-bottom:16px;
+  margin-bottom:18px;
+}
+.darshan-card-head .om-gold{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  border:2px solid var(--maroon);
+  color:var(--maroon);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:700;
+  flex-shrink:0;
+}
+.darshan-card-head h3{
+  margin:0 0 2px;
+  font-size:1.24rem;
+  color:var(--maroon);
+}
+.darshan-card-head p{
+  margin:0;
+  font-size:.88rem;
+  color:#6b472e;
+}
+
+/* Aarti Timeline */
+.aarti-timeline{
+  display:grid;
+  gap:10px;
+  margin-bottom:20px;
+}
+.aarti-time-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:10px 14px;
+  border-radius:12px;
+  background:#fffdf9;
+  border:1px solid #ebd9b5;
+  transition:all .25s ease;
+}
+.aarti-time-item:hover{
+  background:#fff6e3;
+  border-color:var(--gold);
+  transform:translateX(4px);
+}
+.aarti-time-item.active-now{
+  background:linear-gradient(90deg, #fff2da, #fffdf8);
+  border:1.5px solid var(--saffron);
+  box-shadow:0 4px 14px -6px rgba(232,99,28,.4);
+}
+.aarti-time-item .a-time{
+  font-family:'Mukta',sans-serif;
+  font-weight:700;
+  font-size:.92rem;
+  color:#fff;
+  background:var(--maroon);
+  padding:5px 10px;
+  border-radius:8px;
+  min-width:88px;
+  text-align:center;
+  flex-shrink:0;
+  letter-spacing:.02em;
+}
+.aarti-time-item.active-now .a-time{
+  background:var(--saffron);
+}
+.aarti-time-item .a-desc{
+  display:flex;
+  flex-direction:column;
+}
+.aarti-time-item .a-desc strong{
+  font-size:.98rem;
+  color:var(--maroon);
+  font-family:'Tiro Devanagari Marathi','Noto Serif Devanagari',serif;
+}
+.aarti-time-item .a-desc span{
+  font-size:.83rem;
+  color:#6b472e;
+}
+
+.darshan-quick-cta{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:auto;
+  padding-top:16px;
+  border-top:1px solid #ebd9b5;
+}
+
+/* =========================================================
+   २. संकष्टी व अंगारकी चतुर्थी कॅलेंडर (Sankashti Calendar)
+   ========================================================= */
+.sankashti-box{
+  background:var(--ivory);
+  border-radius:20px;
+  padding:32px 28px;
+  border:2px solid var(--gold);
+  box-shadow:var(--shadow);
+  margin-top:42px;
+  color:var(--maroon-text);
+}
+.sankashti-box-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:16px;
+  border-bottom:1.5px solid #ebd9b5;
+  padding-bottom:16px;
+  margin-bottom:20px;
+}
+.sankashti-box-head h3{
+  margin:0 0 4px;
+  font-size:1.35rem;
+  color:var(--maroon);
+}
+.sankashti-box-head p{
+  margin:0;
+  font-size:.92rem;
+  color:#6b472e;
+}
+.sankashti-table-responsive{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.sankashti-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.95rem;
+}
+.sankashti-table th{
+  background:linear-gradient(135deg, var(--maroon), var(--maroon-2));
+  color:var(--gold-light);
+  font-family:'Tiro Devanagari Marathi',serif;
+  font-weight:600;
+  padding:12px 16px;
+  text-align:left;
+  white-space:nowrap;
+}
+.sankashti-table th:first-child{border-top-left-radius:10px;}
+.sankashti-table th:last-child{border-top-right-radius:10px;}
+.sankashti-table td{
+  padding:14px 16px;
+  border-bottom:1px solid #eee1c8;
+  color:#422a1b;
+  vertical-align:middle;
+}
+.sankashti-table tr:hover td{
+  background:#fff8eb;
+}
+.sankashti-table tr.highlight-row td{
+  background:#fff2db;
+  font-weight:600;
+}
+.sankashti-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:.8rem;
+  font-weight:700;
+}
+.sankashti-badge.angaraki{
+  background:#ffe0e0;
+  color:#c92a2a;
+  border:1px solid #ffa8a8;
+}
+.sankashti-badge.special{
+  background:#fff3bf;
+  color:#d9480f;
+  border:1px solid #ffd43b;
+}
+.sankashti-badge.regular{
+  background:#e9ecef;
+  color:#495057;
+}
+.sankashti-book-btn{
+  background:linear-gradient(135deg, var(--saffron), var(--saffron-deep));
+  color:#fff !important;
+  border:none;
+  padding:6px 14px;
+  border-radius:16px;
+  font-size:.84rem;
+  font-weight:600;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:transform .15s, box-shadow .15s;
+}
+.sankashti-book-btn:hover{
+  transform:scale(1.04);
+  box-shadow:0 4px 12px rgba(232,99,28,.4);
+}
+
+/* =========================================================
+   ३. मोबाईल स्टिकी बॉटम बार (Mobile Sticky Quick Action Bar)
+   ========================================================= */
+.mobile-quick-bar{
+  display:none;
+}
+@media (max-width:768px){
+  body{
+    padding-bottom:66px;
+  }
+  .to-top{
+    bottom:76px;
+  }
+  .darshan-grid{
+    grid-template-columns:1fr;
+  }
+  .darshan-quick-cta{
+    grid-template-columns:1fr;
+  }
+  .mobile-quick-bar{
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:62px;
+    background:rgba(43,20,12,.96);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-top:1.5px solid var(--gold);
+    box-shadow:0 -6px 20px rgba(0,0,0,.45);
+    z-index:99;
+    align-items:center;
+    justify-content:space-around;
+    padding:0 4px;
+  }
+  .mobile-quick-bar .quick-btn{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    color:#ecdab7;
+    font-size:.74rem;
+    font-weight:600;
+    font-family:'Mukta',sans-serif;
+    text-decoration:none;
+    padding:6px 8px;
+    border-radius:8px;
+    flex:1;
+    transition:color .2s;
+  }
+  .mobile-quick-bar .quick-btn:active,
+  .mobile-quick-bar .quick-btn:hover{
+    color:var(--gold-light);
+    background:rgba(255,255,255,.06);
+  }
+  .mobile-quick-bar .quick-btn .q-icon{
+    font-size:1.25rem;
+    line-height:1;
+  }
+  .mobile-quick-bar .quick-btn.active{
+    color:var(--gold-light);
+  }
+}
 
 @page{size:A4 portrait;margin:10mm;}
 @media print{
