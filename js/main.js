@@ -109,8 +109,6 @@ document.addEventListener('DOMContentLoaded', function () {
      ऑनलाईन सेवा, UPI स्कॅनर व डिजिटल पावती (Online Pavti)
      ========================================================= */
   var TEMPLE_UPI = {
-    upiId: '9850888184@ybl', // येथे मंदिराचा अधिकृत UPI ID बदलता येईल
-    payeeName: 'Shri Swayambhu Ganesh Mandir',
     whatsappNumber: '919850888184'
   };
 
@@ -121,47 +119,14 @@ document.addEventListener('DOMContentLoaded', function () {
   var devoteeCityEl = document.getElementById('devotee-city');
   var devoteeNoteEl = document.getElementById('devotee-note');
   var upiUtrEl = document.getElementById('upi-utr');
-  var qrBox = document.getElementById('upi-qr-box');
   var qrAmountDisplay = document.getElementById('qr-amount-display');
-  var upiIdText = document.getElementById('upi-id-text');
-  var upiDeepLink = document.getElementById('upi-deep-link');
   var sevaError = document.getElementById('seva-error');
   var pavtiResult = document.getElementById('pavti-result');
 
-  function buildUpiUri(amount, sevaName) {
-    var cleanAmt = Math.max(1, parseInt(amount, 10) || 101);
-    return (
-      'upi://pay?pa=' + encodeURIComponent(TEMPLE_UPI.upiId) +
-      '&pn=' + encodeURIComponent(TEMPLE_UPI.payeeName) +
-      '&am=' + encodeURIComponent(cleanAmt) +
-      '&cu=INR' +
-      '&tn=' + encodeURIComponent('Ganesh Mandir Seva - ' + sevaName)
-    );
-  }
-
   function renderUpiQr() {
-    if (!qrBox || !sevaAmountEl || !sevaTypeEl) return;
+    if (!sevaAmountEl) return;
     var amt = Math.max(1, parseInt(sevaAmountEl.value, 10) || 101);
-    var seva = sevaTypeEl.value || 'देणगी (दान)';
-    var upiUri = buildUpiUri(amt, seva);
-
     if (qrAmountDisplay) qrAmountDisplay.textContent = '₹' + amt;
-    if (upiIdText) upiIdText.textContent = TEMPLE_UPI.upiId;
-    if (upiDeepLink) upiDeepLink.href = upiUri;
-
-    qrBox.innerHTML = '';
-    if (typeof QRCode !== 'undefined') {
-      new QRCode(qrBox, {
-        text: upiUri,
-        width: 186,
-        height: 186,
-        colorDark: '#2B140C',
-        colorLight: '#FFFFFF',
-        correctLevel: QRCode.CorrectLevel.M
-      });
-    } else {
-      qrBox.innerHTML = '<p style="font-size:.85rem;color:#5b3e2e;margin:0;">QR लोड होत आहे किंवा वर दिलेला UPI ID वापरा.</p>';
-    }
   }
 
   function syncChipActive(amt) {
@@ -202,18 +167,6 @@ document.addEventListener('DOMContentLoaded', function () {
         var portal = document.getElementById('seva-payment-box');
         if (portal) portal.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-    });
-  }
-
-  var copyUpiBtn = document.getElementById('copy-upi-btn');
-  if (copyUpiBtn) {
-    copyUpiBtn.addEventListener('click', function () {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(TEMPLE_UPI.upiId).then(function () {
-          copyUpiBtn.textContent = 'कॉपी झाले ✓';
-          setTimeout(function () { copyUpiBtn.textContent = 'कॉपी करा'; }, 1800);
-        });
-      }
     });
   }
 
@@ -314,18 +267,59 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* Gallery filter tabs */
-  document.querySelectorAll('.gallery-tab').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var filter = tab.getAttribute('data-filter');
-      document.querySelectorAll('.gallery-tab').forEach(function (t) { t.classList.remove('active'); });
-      tab.classList.add('active');
-      document.querySelectorAll('.gallery-item').forEach(function (item) {
-        var cat = item.getAttribute('data-cat');
-        item.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
+  /* Gallery filter tabs (Masonry + Show More) */
+  var galleryItems = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+  var galleryMoreWrap = document.getElementById('gallery-more-wrap');
+  var galleryMoreBtn = document.getElementById('gallery-more-btn');
+  var activeGalleryFilter = 'idol';
+  var galleryExpanded = false;
+  var GALLERY_LIMIT = 6;
+
+  function applyGalleryFilter() {
+    var matched = 0;
+    var totalMatched = 0;
+    galleryItems.forEach(function (item) {
+      var cat = item.getAttribute('data-cat');
+      var isMatch = activeGalleryFilter === 'all' || cat === activeGalleryFilter;
+      if (isMatch) {
+        totalMatched++;
+        var showItem = galleryExpanded || matched < GALLERY_LIMIT;
+        item.classList.toggle('is-hidden', !showItem);
+        matched++;
+      } else {
+        item.classList.add('is-hidden');
+      }
+    });
+    if (galleryMoreWrap && galleryMoreBtn) {
+      if (totalMatched > GALLERY_LIMIT) {
+        galleryMoreWrap.hidden = false;
+        galleryMoreBtn.textContent = galleryExpanded
+          ? '🔼 कमी फोटो दाखवा'
+          : '📸 अजून फोटो पहा (' + (totalMatched - GALLERY_LIMIT) + '+)';
+      } else {
+        galleryMoreWrap.hidden = true;
+      }
+    }
+  }
+
+  if (galleryItems.length) {
+    applyGalleryFilter();
+    document.querySelectorAll('.gallery-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activeGalleryFilter = tab.getAttribute('data-filter') || 'idol';
+        galleryExpanded = false;
+        document.querySelectorAll('.gallery-tab').forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        applyGalleryFilter();
       });
     });
-  });
+    if (galleryMoreBtn) {
+      galleryMoreBtn.addEventListener('click', function () {
+        galleryExpanded = !galleryExpanded;
+        applyGalleryFilter();
+      });
+    }
+  }
 
   /* Hero 16:9 Crossfade Slideshow */
   var heroSlides = document.querySelectorAll('.hero-slide');
