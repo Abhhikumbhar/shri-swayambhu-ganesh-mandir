@@ -37,7 +37,11 @@
 html{scroll-behavior:smooth;}
 body{
   margin:0;
-  background:var(--cream);
+  background-color:var(--cream);
+  background-image:linear-gradient(rgba(251,243,225,.42),rgba(251,243,225,.42)),url('../images/bg-texture.jpg');
+  background-repeat:repeat;
+  background-size:600px auto;
+  background-position:top center;
   color:var(--maroon-text);
   font-family:'Mukta','Noto Sans Devanagari',sans-serif;
   font-size:17.5px;
@@ -233,7 +237,13 @@ section{padding:86px 0;}
 .bg-maroon .loc-card,.bg-maroon .light-card{color:var(--maroon-text);}
 .bg-maroon .loc-card h3,.bg-maroon .loc-card h4,.bg-maroon .light-card h3,.bg-maroon .light-card h4{color:var(--maroon);}
 .bg-maroon .loc-card p,.bg-maroon .light-card p{color:#4a3121;}
-.bg-ivory{background:var(--ivory);}
+.bg-ivory{
+  background-color:var(--ivory);
+  background-image:linear-gradient(rgba(255,251,242,.48),rgba(255,251,242,.48)),url('../images/bg-texture.jpg');
+  background-repeat:repeat;
+  background-size:600px auto;
+  background-position:top center;
+}
 
 /* reveal on scroll */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
@@ -1304,7 +1314,13 @@ footer a:hover{color:var(--gold-light);}
 }
 
 /* ---------- Renovation & Progress ---------- */
-.bg-cream{background:var(--cream);}
+.bg-cream{
+  background-color:var(--cream);
+  background-image:linear-gradient(rgba(251,243,225,.42),rgba(251,243,225,.42)),url('../images/bg-texture.jpg');
+  background-repeat:repeat;
+  background-size:600px auto;
+  background-position:top center;
+}
 .reno-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
