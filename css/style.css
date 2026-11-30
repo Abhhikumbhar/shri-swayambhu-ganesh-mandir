@@ -566,19 +566,193 @@ section{padding:86px 0;}
 }
 .light-card .btn{position:relative;z-index:1;margin-top:16px;padding:9px 20px;font-size:.86rem;}
 
-/* ---------- Timings table ---------- */
+/* ---------- Timings & Live Schedule ---------- */
+.live-schedule-banner {
+  background: linear-gradient(135deg, #fff9f0 0%, #fffdf8 100%);
+  border: 1.5px solid rgba(201, 162, 39, 0.45);
+  border-radius: 16px;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 4px 18px rgba(43, 20, 12, 0.05);
+}
+.live-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.live-dot-pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #28a745;
+  box-shadow: 0 0 0 rgba(40, 167, 69, 0.4);
+  animation: pulseLiveDot 2s infinite;
+}
+@keyframes pulseLiveDot {
+  0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+.live-badge-title {
+  font-family: 'Tiro Devanagari Marathi', serif;
+  font-weight: 600;
+  color: var(--maroon);
+  font-size: 1.05rem;
+}
+.live-schedule-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.98rem;
+  color: #3b2010;
+  flex-wrap: wrap;
+}
+.live-time-now {
+  background: var(--maroon);
+  color: var(--gold-light);
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  letter-spacing: 0.5px;
+}
+.live-desc-now {
+  font-weight: 500;
+  color: #4a2810;
+}
+
 .table-wrap{
   background:var(--ivory);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border:1px solid #f0e0bd;
 }
+.pooja-table-desktop {
+  display: block;
+}
+.pooja-cards-mobile {
+  display: none;
+}
+
 table.pooja-table{width:100%;border-collapse:collapse;}
 .pooja-table th{
   background:linear-gradient(135deg,var(--maroon),var(--maroon-2));color:var(--gold-light);
   text-align:left;padding:16px 22px;font-family:'Tiro Devanagari Marathi',serif;font-weight:400;font-size:1.05rem;
 }
-.pooja-table td{padding:15px 22px;border-bottom:1px solid #f0e2c4;color:#4a3121;}
+.pooja-table td{padding:16px 22px;border-bottom:1px solid #f0e2c4;color:#4a3121;vertical-align:middle;}
 .pooja-table tr:last-child td{border-bottom:none;}
 .pooja-table tr:hover td{background:#fdf3dd;}
-.pooja-table td.time{color:var(--saffron-deep);font-weight:600;white-space:nowrap;}
+.pooja-table td.time{color:var(--saffron-deep);font-weight:600;white-space:nowrap;font-size:0.98rem;}
+
+.clock-icon { margin-right: 4px; font-size: 0.95rem; }
+.ritual-icon { margin-right: 6px; font-size: 1.15rem; }
+
+.note-badge {
+  display: inline-block;
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.status-slot-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: #f0e6d6;
+  color: #7a5f4d;
+  white-space: nowrap;
+}
+.status-slot-tag.active {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(46, 125, 50, 0.15);
+}
+.status-slot-tag.next {
+  background: #fff8e1;
+  color: #d97706;
+  border: 1px solid #fcd34d;
+  font-weight: 700;
+}
+.status-slot-tag.passed {
+  background: #f3f3f3;
+  color: #8a8a8a;
+}
+
+.pooja-table tr.is-current {
+  background: #fdf7eb !important;
+  box-shadow: inset 4px 0 0 var(--saffron);
+}
+.pooja-table tr.is-next {
+  background: #fffdf8 !important;
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+
+/* Mobile cards styling */
+.pooja-mobile-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  border: 1.5px solid #ebd9b5;
+  box-shadow: 0 4px 14px rgba(43,20,12,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.pooja-mobile-card.is-current {
+  border-color: #28a745 !important;
+  background: #f7fdf7 !important;
+  box-shadow: 0 6px 18px rgba(40,167,69,0.12) !important;
+}
+.pooja-mobile-card.is-next {
+  border-color: var(--saffron) !important;
+  background: #fffdf9 !important;
+  box-shadow: 0 6px 18px rgba(224,102,28,0.1) !important;
+}
+.pmc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px dashed #f0e0c0;
+  padding-bottom: 8px;
+}
+.pmc-time {
+  color: var(--saffron-deep);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+.pmc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pmc-title h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--maroon);
+  font-family: 'Tiro Devanagari Marathi', serif;
+}
+.pmc-title .ritual-icon {
+  font-size: 1.25rem;
+}
+.pmc-desc {
+  margin: 0;
+  color: #4a3121;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
 
 /* ---------- Location ---------- */
 .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
@@ -716,19 +890,26 @@ footer a:hover{color:var(--gold-light);}
   section{padding:48px 0;}
   .gallery-grid{columns:1 100%;}
 
-  /* Table responsive wrap */
-  .table-wrap{
-    overflow-x:auto !important;
-    -webkit-overflow-scrolling:touch !important;
-    width:100% !important;
-    border-radius:14px !important;
+  /* Daily Pooja Schedule - Perfect Mobile Layout (No horizontal scrolling) */
+  .pooja-table-desktop {
+    display: none !important;
   }
-  .pooja-table{
-    min-width:540px !important;
+  .pooja-cards-mobile {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    width: 100% !important;
   }
-  .pooja-table th, .pooja-table td{
-    padding:12px 14px !important;
-    font-size:0.92rem !important;
+  .live-schedule-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 14px 16px !important;
+  }
+  .live-schedule-text {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    font-size: 0.92rem !important;
   }
 }
 

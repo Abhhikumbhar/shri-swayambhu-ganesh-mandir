@@ -407,4 +407,143 @@ document.addEventListener('DOMContentLoaded', function () {
       if (panel) panel.classList.add('active');
     });
   });
+
+  /* ================= POOJA TIMETABLE LIVE STATUS ================= */
+  var poojaSlots = [
+    {
+      id: 1,
+      title: 'श्रींचा अभिषेक',
+      startMins: 6 * 60,       // 06:00
+      endMins: 6 * 60 + 30,    // 06:30
+      timeText: 'पहाटे ०६:०० ते ०६:३० वा.'
+    },
+    {
+      id: 2,
+      title: 'सकाळची मंगल आरती',
+      startMins: 7 * 60,       // 07:00
+      endMins: 7 * 60 + 30,    // 07:30
+      timeText: 'सकाळी ०७:०० वा.'
+    },
+    {
+      id: 3,
+      title: 'प्रसाद वाटप',
+      startMins: 12 * 60,      // 12:00
+      endMins: 13 * 60,        // 13:00
+      timeText: 'दुपारी १२:०० वा. (दुपारी आरती नसते, फक्त प्रसाद वाटप)'
+    },
+    {
+      id: 4,
+      title: 'भजन व नामस्मरण',
+      startMins: 18 * 60,      // 18:00
+      endMins: 20 * 60,        // 20:00
+      timeText: 'सायंकाळी ०६:०० ते ०८:०० वा.'
+    },
+    {
+      id: 5,
+      title: 'सायंकालीन महाआरती',
+      startMins: 20 * 60 + 15, // 20:15
+      endMins: 20 * 60 + 30,   // 20:30
+      timeText: 'रात्री ०८:१५ वा.'
+    },
+    {
+      id: 6,
+      title: 'महाप्रसाद वितरण',
+      startMins: 20 * 60 + 30, // 20:30
+      endMins: 22 * 60,        // 22:00
+      timeText: 'रात्री ०८:३० ते १०:०० वा.'
+    }
+  ];
+
+  function updatePoojaStatus() {
+    var now = new Date();
+    var curMins = now.getHours() * 60 + now.getMinutes();
+
+    // Format current time with Marathi numerals
+    var timeStr = now.toLocaleTimeString('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+    var marathiDigits = ['०','१','२','३','४','५','६','७','८','९'];
+    var marathiTimeStr = timeStr.replace(/[0-9]/g, function (d) {
+      return marathiDigits[parseInt(d, 10)];
+    });
+
+    var timeEl = document.getElementById('liveTimeNow');
+    if (timeEl) timeEl.textContent = marathiTimeStr;
+
+    var activeSlot = null;
+    var nextSlot = null;
+
+    for (var i = 0; i < poojaSlots.length; i++) {
+      var slot = poojaSlots[i];
+      if (curMins >= slot.startMins && curMins < slot.endMins) {
+        activeSlot = slot;
+        break;
+      }
+    }
+
+    if (!activeSlot) {
+      for (var j = 0; j < poojaSlots.length; j++) {
+        if (curMins < poojaSlots[j].startMins) {
+          nextSlot = poojaSlots[j];
+          break;
+        }
+      }
+      if (!nextSlot) {
+        nextSlot = poojaSlots[0];
+      }
+    }
+
+    var descEl = document.getElementById('liveDescNow');
+    if (descEl) {
+      if (activeSlot) {
+        descEl.innerHTML = '<span style="color:#2e7d32;font-weight:700;">🟢 सध्या चालू:</span> <strong>' +
+          activeSlot.title + '</strong> (' + activeSlot.timeText + ')';
+      } else if (nextSlot) {
+        var isTomorrow = (curMins >= 22 * 60 || curMins < 6 * 60);
+        descEl.innerHTML = '<span style="color:#d97706;font-weight:700;">⏳ पुढील विधी:</span> ' +
+          (isTomorrow ? 'उद्या ' : '') + '<strong>' + nextSlot.title + '</strong> (' + nextSlot.timeText + ')';
+      }
+    }
+
+    // Highlight desktop table and mobile cards
+    document.querySelectorAll('[data-slot]').forEach(function (el) {
+      el.classList.remove('is-current', 'is-next');
+      var slotId = parseInt(el.getAttribute('data-slot'), 10);
+      if (activeSlot && slotId === activeSlot.id) {
+        el.classList.add('is-current');
+      } else if (!activeSlot && nextSlot && slotId === nextSlot.id) {
+        el.classList.add('is-next');
+      }
+    });
+
+    // Update status slot badges
+    document.querySelectorAll('[data-tag-slot]').forEach(function (tag) {
+      var sId = parseInt(tag.getAttribute('data-tag-slot'), 10);
+      var slotObj = null;
+      for (var k = 0; k < poojaSlots.length; k++) {
+        if (poojaSlots[k].id === sId) {
+          slotObj = poojaSlots[k];
+          break;
+        }
+      }
+      tag.className = 'status-slot-tag';
+      if (activeSlot && sId === activeSlot.id) {
+        tag.classList.add('active');
+        tag.textContent = '🟢 चालू आहे';
+      } else if (!activeSlot && nextSlot && sId === nextSlot.id) {
+        tag.classList.add('next');
+        tag.textContent = '⏳ पुढील';
+      } else if (slotObj && curMins >= slotObj.endMins) {
+        tag.classList.add('passed');
+        tag.textContent = 'संपन्न';
+      } else {
+        tag.textContent = 'नियोजित';
+      }
+    });
+  }
+
+  updatePoojaStatus();
+  setInterval(updatePoojaStatus, 30000);
 });

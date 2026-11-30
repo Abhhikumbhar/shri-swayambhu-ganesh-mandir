@@ -208,7 +208,7 @@
         <div class="light-card h-100">
           <div class="icon">📿</div>
           <h3>धार्मिक महत्त्व</h3>
-          <p>काकड आरती, महापूजा, अभिषेक, अथर्वशीर्ष पठण, भजन-कीर्तन, महाआरती व महाप्रसाद असे नियमित धार्मिक कार्यक्रम मंदिरात होतात.</p>
+          <p>श्रींचा अभिषेक, सकाळची मंगल आरती, दुपारी प्रसाद वाटप, सायंकाळी भजन व नामस्मरण, रात्री महाआरती व महाप्रसाद असे नित्य धार्मिक कार्यक्रम मंदिरात होतात.</p>
         </div>
       </div>
     </div>
@@ -497,18 +497,147 @@
       <h2>दैनंदिन पूजा-अर्चा क्रम</h2>
       <p>मंदिरात दररोज होणाऱ्या पूजा व आरतीचा निश्चित क्रम खालीलप्रमाणे आहे. संकष्टी व उत्सवाच्या दिवशी वेळेत आवश्यकतेनुसार बदल केला जातो.</p>
     </div>
-    <div class="table-wrap reveal">
+    <!-- Live Schedule Banner (Dynamic Status via JS) -->
+    <div class="live-schedule-banner reveal" id="liveScheduleBanner">
+      <div class="live-badge-wrap">
+        <span class="live-dot-pulse"></span>
+        <span class="live-badge-title">नित्य विधी सद्यस्थिती</span>
+      </div>
+      <div class="live-schedule-text" id="liveScheduleText">
+        <span class="live-time-now" id="liveTimeNow">--:--</span>
+        <span class="live-desc-now" id="liveDescNow">मंदिरातील नित्य विधी तपासत आहे...</span>
+      </div>
+    </div>
+
+    <!-- Desktop Table View (>= 769px) -->
+    <div class="table-wrap pooja-table-desktop reveal">
       <table class="pooja-table">
-        <thead><tr><th>वेळ</th><th>पूजाविधी</th><th>तपशील</th></tr></thead>
+        <thead>
+          <tr>
+            <th style="width: 26%;">वेळ</th>
+            <th style="width: 28%;">पूजाविधी</th>
+            <th style="width: 32%;">तपशील</th>
+            <th style="width: 14%; text-align: center;">स्थिती</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><td class="time">पहाटे ०५:३० वा.</td><td><strong>काकड आरती</strong></td><td>पहाटेची प्रथम मंगल आरती, मंदिर उघडल्यानंतर</td></tr>
-          <tr><td class="time">सकाळी ०८:०० वा.</td><td><strong>महापूजा व अभिषेक</strong></td><td>श्री स्वयंभू गणरायाची विधिवत पंचामृत महापूजा व महाअलंकार</td></tr>
-          <tr><td class="time">दुपारी १२:०० वा.</td><td><strong>दुपारचा महानैवेद्य व आरती</strong></td><td>श्रींच्या चरणी महानैवेद्य समर्पण व दुपारची आरती</td></tr>
-          <tr><td class="time">सायंकाळी ०४:०० वा.</td><td><strong>अथर्वशीर्ष पठण</strong></td><td>दुपारच्या सत्रात सामूहिक अथर्वशीर्ष पठण व नामस्मरण</td></tr>
-          <tr><td class="time">सायंकाळी ०७:३० वा.</td><td><strong>सायं आरती व दीपदर्शन</strong></td><td>सूर्यास्तानंतर होणारी सायंकालीन मुख्य मंगल आरती</td></tr>
-          <tr><td class="time">रात्री ०९:३० वा.</td><td><strong>शेजारती</strong></td><td>मंदिर बंद होण्यापूर्वीची दिवसाची अंतिम शयन आरती</td></tr>
+          <tr data-slot="1">
+            <td class="time"><span class="clock-icon">⏰</span> पहाटे ०६:०० ते ०६:३० वा.</td>
+            <td><strong><span class="ritual-icon">🪔</span> श्रींचा अभिषेक</strong></td>
+            <td>स्वयंभू गणरायाची पाद्यपूजा व मंगल जलाभिषेक विधी</td>
+            <td style="text-align: center;"><span class="status-slot-tag" data-tag-slot="1">-</span></td>
+          </tr>
+          <tr data-slot="2">
+            <td class="time"><span class="clock-icon">⏰</span> सकाळी ०७:०० वा.</td>
+            <td><strong><span class="ritual-icon">🔔</span> सकाळची मंगल आरती</strong></td>
+            <td>पहाटेची मुख्य मंगल आरती व दर्शन</td>
+            <td style="text-align: center;"><span class="status-slot-tag" data-tag-slot="2">-</span></td>
+          </tr>
+          <tr data-slot="3">
+            <td class="time"><span class="clock-icon">⏰</span> दुपारी १२:०० वा.</td>
+            <td>
+              <strong><span class="ritual-icon">🍃</span> प्रसाद वाटप</strong>
+              <div class="note-badge">ℹ️ दुपारी आरती नसते, फक्त प्रसाद वाटप</div>
+            </td>
+            <td>दुपारी आरती नसते, भाविकांसाठी फक्त नैवेद्य व प्रसाद वाटप</td>
+            <td style="text-align: center;"><span class="status-slot-tag" data-tag-slot="3">-</span></td>
+          </tr>
+          <tr data-slot="4">
+            <td class="time"><span class="clock-icon">⏰</span> सायंकाळी ०६:०० ते ०८:०० वा.</td>
+            <td><strong><span class="ritual-icon">🪕</span> भजन व नामस्मरण</strong></td>
+            <td>स्थानिक भजनी मंडळ व भाविकांचे सामूहिक भजन व नामस्मरण</td>
+            <td style="text-align: center;"><span class="status-slot-tag" data-tag-slot="4">-</span></td>
+          </tr>
+          <tr data-slot="5">
+            <td class="time"><span class="clock-icon">⏰</span> रात्री ०८:१५ वा.</td>
+            <td><strong><span class="ritual-icon">🪔</span> सायंकालीन महाआरती</strong></td>
+            <td>रात्रीची मुख्य महाआरती, धूपदीप व मंत्रपुष्पांजली</td>
+            <td style="text-align: center;"><span class="status-slot-tag" data-tag-slot="5">-</span></td>
+          </tr>
+          <tr data-slot="6">
+            <td class="time"><span class="clock-icon">⏰</span> रात्री ०८:३० ते १०:०० वा.</td>
+            <td><strong><span class="ritual-icon">🍲</span> महाप्रसाद वितरण</strong></td>
+            <td>उपस्थित सर्व भाविक व दर्शनार्थींसाठी महाप्रसाद भोजन व्यवस्था</td>
+            <td style="text-align: center;"><span class="status-slot-tag" data-tag-slot="6">-</span></td>
+          </tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- Mobile Card View (<= 768px - Perfectly responsive with NO horizontal scroll) -->
+    <div class="pooja-cards-mobile reveal">
+      <div class="pooja-mobile-card" data-slot="1">
+        <div class="pmc-header">
+          <span class="pmc-time"><span class="clock-icon">⏰</span> पहाटे ०६:०० ते ०६:३० वा.</span>
+          <span class="status-slot-tag" data-tag-slot="1">-</span>
+        </div>
+        <div class="pmc-title">
+          <span class="ritual-icon">🪔</span>
+          <h3>श्रींचा अभिषेक</h3>
+        </div>
+        <p class="pmc-desc">स्वयंभू गणरायाची पाद्यपूजा व मंगल जलाभिषेक विधी</p>
+      </div>
+
+      <div class="pooja-mobile-card" data-slot="2">
+        <div class="pmc-header">
+          <span class="pmc-time"><span class="clock-icon">⏰</span> सकाळी ०७:०० वा.</span>
+          <span class="status-slot-tag" data-tag-slot="2">-</span>
+        </div>
+        <div class="pmc-title">
+          <span class="ritual-icon">🔔</span>
+          <h3>सकाळची मंगल आरती</h3>
+        </div>
+        <p class="pmc-desc">पहाटेची मुख्य मंगल आरती व दर्शन</p>
+      </div>
+
+      <div class="pooja-mobile-card" data-slot="3">
+        <div class="pmc-header">
+          <span class="pmc-time"><span class="clock-icon">⏰</span> दुपारी १२:०० वा.</span>
+          <span class="status-slot-tag" data-tag-slot="3">-</span>
+        </div>
+        <div class="pmc-title">
+          <span class="ritual-icon">🍃</span>
+          <h3>प्रसाद वाटप</h3>
+        </div>
+        <div class="note-badge">ℹ️ दुपारी आरती नसते, फक्त प्रसाद वाटप</div>
+        <p class="pmc-desc">दुपारी आरती नसते, भाविकांसाठी फक्त नैवेद्य व प्रसाद वाटप</p>
+      </div>
+
+      <div class="pooja-mobile-card" data-slot="4">
+        <div class="pmc-header">
+          <span class="pmc-time"><span class="clock-icon">⏰</span> सायंकाळी ०६:०० ते ०८:०० वा.</span>
+          <span class="status-slot-tag" data-tag-slot="4">-</span>
+        </div>
+        <div class="pmc-title">
+          <span class="ritual-icon">🪕</span>
+          <h3>भजन व नामस्मरण</h3>
+        </div>
+        <p class="pmc-desc">स्थानिक भजनी मंडळ व भाविकांचे सामूहिक भजन व नामस्मरण</p>
+      </div>
+
+      <div class="pooja-mobile-card" data-slot="5">
+        <div class="pmc-header">
+          <span class="pmc-time"><span class="clock-icon">⏰</span> रात्री ०८:१५ वा.</span>
+          <span class="status-slot-tag" data-tag-slot="5">-</span>
+        </div>
+        <div class="pmc-title">
+          <span class="ritual-icon">🪔</span>
+          <h3>सायंकालीन महाआरती</h3>
+        </div>
+        <p class="pmc-desc">रात्रीची मुख्य महाआरती, धूपदीप व मंत्रपुष्पांजली</p>
+      </div>
+
+      <div class="pooja-mobile-card" data-slot="6">
+        <div class="pmc-header">
+          <span class="pmc-time"><span class="clock-icon">⏰</span> रात्री ०८:३० ते १०:०० वा.</span>
+          <span class="status-slot-tag" data-tag-slot="6">-</span>
+        </div>
+        <div class="pmc-title">
+          <span class="ritual-icon">🍲</span>
+          <h3>महाप्रसाद वितरण</h3>
+        </div>
+        <p class="pmc-desc">उपस्थित सर्व भाविक व दर्शनार्थींसाठी महाप्रसाद भोजन व्यवस्था</p>
+      </div>
     </div>
 
     <!-- Aarti & Stotra Sangrah -->
@@ -1127,7 +1256,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q"><span>मंदिरात कोणकोणते नित्य पूजाविधी होतात?</span><span class="plus">+</span></div>
-        <div class="faq-a"><p>काकड आरती, महापूजा, अभिषेक, अथर्वशीर्ष पठण, संध्या आरती व शेज आरती असे नित्य विधी होतात.</p></div>
+        <div class="faq-a"><p>पहाटे श्रींचा अभिषेक (६:०० ते ६:३०), सकाळी मंगल आरती (७:००), दुपारी नैवेद्य व प्रसाद वाटप (दुपारी आरती नसते), सायंकाळी भजन-कीर्तन (६:०० ते ८:००), रात्री सायंकालीन महाआरती (८:१५) आणि रात्री महाप्रसाद वितरण (८:३० ते १०:००) असा नित्यक्रम मंदिरात दररोज संपन्न होतो.</p></div>
       </div>
       <div class="faq-item">
         <div class="faq-q"><span>संकष्टी चतुर्थीला विशेष काही असते का?</span><span class="plus">+</span></div>
