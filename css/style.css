@@ -824,12 +824,12 @@ footer a:hover{color:var(--gold-light);}
 }
 .shloka-track{
   display:inline-flex;
+  width:max-content;
   gap:48px;
-  padding-left:100%;
-  animation:shlokaScroll 32s linear infinite;
+  padding-right:48px;
+  animation:shlokaScroll 26s linear infinite;
 }
-.shloka-bar:hover .shloka-track{animation-play-state:paused;}
-@keyframes shlokaScroll{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+@keyframes shlokaScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
 /* ---------- Temple Arch Photo Frame ---------- */
 .about-photo{border-radius:160px 160px 16px 16px !important;}
